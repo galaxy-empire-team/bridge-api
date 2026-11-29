@@ -94,7 +94,10 @@ func run() error {
 	}
 
 	// initialize http server
-	httpServer := httpserver.New(app.ComponentLogger("httpserver"), metricsClient)
+	httpServer, err := httpserver.New(cfg.Cypher, app.ComponentLogger("httpserver"), metricsClient)
+	if err != nil {
+		return fmt.Errorf("httpserver.New(): %w", err)
+	}
 
 	httpServer.RegisterRoutes(
 		userService,

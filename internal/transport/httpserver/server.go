@@ -23,7 +23,7 @@ type HttpServer struct {
 	logger *zap.Logger
 }
 
-func New(logger *zap.Logger, metrics middleware.Metrics) *HttpServer {
+func New(cfg config.Cypher, logger *zap.Logger, metrics middleware.Metrics) (*HttpServer, error) {
 	gin.SetMode(gin.ReleaseMode)
 
 	server := gin.New()
@@ -38,17 +38,23 @@ func New(logger *zap.Logger, metrics middleware.Metrics) *HttpServer {
 
 	apiRoutes := server.Group("/api/v1")
 	apiRoutes.Use(
-		middleware.Authorization(),
 		middleware.UseCustomWriter(),
 		middleware.HideInternalError(logger),
 		middleware.LoggingMiddleware(logger),
 	)
 
+	authMiddleware, err := middleware.Authorization(cfg.PublicKey)
+	if err != nil {
+		return nil, fmt.Errorf("middleware.Authorization(): %w", err)
+	}
+
+	apiRoutes.Use(authMiddleware)
+
 	return &HttpServer{
 		server:    server,
 		apiRouter: apiRoutes,
 		logger:    logger,
-	}
+	}, nil
 }
 
 func (s *HttpServer) Start(ctx context.Context, cfg config.HTTPServer) (func(context.Context) error, error) {

@@ -11,6 +11,7 @@ type Config struct {
 	GRPCServer GRPCServer `envconfig:"GRPC"`
 	PgConn     PgConn     `envconfig:"PG"`
 	App        App        `envconfig:"APP"`
+	Cypher     Cypher     `envconfig:"CYPHER"`
 }
 
 func New() (Config, error) {

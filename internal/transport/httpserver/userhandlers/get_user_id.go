@@ -7,19 +7,20 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/galaxy-empire-team/bridge-api/internal/models"
+	"github.com/galaxy-empire-team/bridge-api/internal/transport/httpserver/middleware"
 )
 
 func GetUserID(userService UserService) func(c *gin.Context) {
 	return func(c *gin.Context) {
-		var req UserRequest
-		if err := c.ShouldBindJSON(&req); err != nil {
-			c.JSON(http.StatusBadRequest, ErrorResponse{
-				Err: "invalid request body",
+		userLogin, err := middleware.RetrieveUserLogin(c)
+		if err != nil {
+			c.JSON(http.StatusUnauthorized, ErrorResponse{
+				Err: err.Error(),
 			})
 			return
 		}
 
-		userID, err := userService.GetUserID(c.Request.Context(), req.Login)
+		userID, err := userService.GetUserID(c.Request.Context(), userLogin)
 		if err != nil {
 			handleGetUserIDError(c, err)
 			return
