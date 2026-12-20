@@ -69,6 +69,7 @@ func (s *HttpServer) Start(ctx context.Context, cfg config.HTTPServer) (func(con
 
 	go func() {
 		s.logger.Info("---  http server started  ---", zap.String("endpoint", cfg.Endpoint))
+
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Fatalf("Failed to start server: %v", err)
 		}

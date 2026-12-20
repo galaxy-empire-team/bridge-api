@@ -17,6 +17,7 @@ func (s *EventStorage) CheckFleetConstruction(ctx context.Context, planetID uuid
 	`
 
 	var exists bool
+
 	err := s.DB.QueryRow(ctx, getFleetConstructionQuery, planetID).Scan(&exists)
 	if err != nil {
 		return false, fmt.Errorf("DB.QueryRow(): %w", err)

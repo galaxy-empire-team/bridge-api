@@ -3,13 +3,18 @@ package models
 import "errors"
 
 var (
-	// User errors
+	// User errors.
 	ErrUserAlreadyExists = errors.New("user already exists")
 	ErrInvalidLogin      = errors.New("invalid login")
 	ErrUserNotFound      = errors.New("user not found")
 	ErrUserNotInRating   = errors.New("user not in rating")
 
-	// Planet errors
+	// Onboarding errors.
+	ErrOnboardingNotFound             = errors.New("onboarding not found")
+	ErrOnboardingTasksNotCompleted    = errors.New("onboarding tasks not completed")
+	ErrOnboardingStageMaxLevelReached = errors.New("onboarding stage max level reached")
+
+	// Planet errors.
 	ErrCapitolAlreadyExists            = errors.New("capitol planet already exists")
 	ErrCapitolNotFound                 = errors.New("capitol planet not found")
 	ErrPlanetCoordinatesAlreadyTaken   = errors.New("planet coordinates already taken")
@@ -40,7 +45,7 @@ var (
 	ErrUnknownTraderItemType           = errors.New("unknown trader item type")
 	ErrTraderItemNotImplemented        = errors.New("trader item type not implemented")
 
-	// Mission errors
+	// Mission errors.
 	ErrColonizePlanetAlreadyExists        = errors.New("planet already exists at the target coordinates")
 	ErrPlanetDoesNotBelongToUser          = errors.New("the planet does not belong to the user")
 	ErrFleetIDNotExists                   = errors.New("fleet unit with given ID does not exist")
@@ -62,7 +67,7 @@ var (
 	ErrNPCMissionAlreadyExists            = errors.New("NPC mission already exists")
 	ErrPlanetAttackedCooldownNotExpired   = errors.New("planet attacked cooldown not expired")
 
-	// Research errors
+	// Research errors.
 	ErrResearchInProgress     = errors.New("research is already in progress")
 	ErrUserHasNotResearch     = errors.New("user has not research id to upgrade")
 	ErrUserAlreadyHasResearch = errors.New("user already has research of this type")

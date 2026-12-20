@@ -11,6 +11,7 @@ import (
 	repository "github.com/galaxy-empire-team/bridge-api/internal/repository"
 	eventservice "github.com/galaxy-empire-team/bridge-api/internal/service/event"
 	missionservice "github.com/galaxy-empire-team/bridge-api/internal/service/mission"
+	onboardingservice "github.com/galaxy-empire-team/bridge-api/internal/service/onboarding"
 	planetservice "github.com/galaxy-empire-team/bridge-api/internal/service/planet"
 	traderservice "github.com/galaxy-empire-team/bridge-api/internal/service/trader"
 )
@@ -53,6 +54,17 @@ func (m *TxManager) ExecPlanetTx(
 ) error {
 	return m.exec(ctx, func(tx pgx.Tx) error {
 		return handler(ctx, newPlanetStorageSet(tx))
+	})
+}
+
+// ExecOnboardingTx implemets methods required by onboarding service. I decided to copy func for each service
+// insted of making factories or use empty interfaces.
+func (m *TxManager) ExecOnboardingTx(
+	ctx context.Context,
+	handler func(ctx context.Context, storages onboardingservice.TxStorages) error,
+) error {
+	return m.exec(ctx, func(tx pgx.Tx) error {
+		return handler(ctx, newOnboardingStorageSet(tx))
 	})
 }
 

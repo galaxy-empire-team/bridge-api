@@ -36,6 +36,7 @@ func (r *Repository) GetResearchesByTypes(ctx context.Context, userID uuid.UUID,
 	}
 
 	res := make(map[consts.ResearchType]registry.ResearchStats)
+
 	for _, researchType := range researchTypes {
 		researchID, ok := researchTypeToID[researchType]
 		if !ok {

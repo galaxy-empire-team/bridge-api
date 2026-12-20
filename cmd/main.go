@@ -12,6 +12,7 @@ import (
 	eventservice "github.com/galaxy-empire-team/bridge-api/internal/service/event"
 	gameconfigservice "github.com/galaxy-empire-team/bridge-api/internal/service/gameconfig"
 	missionservice "github.com/galaxy-empire-team/bridge-api/internal/service/mission"
+	onboardingservice "github.com/galaxy-empire-team/bridge-api/internal/service/onboarding"
 	planetservice "github.com/galaxy-empire-team/bridge-api/internal/service/planet"
 	ratingservice "github.com/galaxy-empire-team/bridge-api/internal/service/rating"
 	systemservice "github.com/galaxy-empire-team/bridge-api/internal/service/system"
@@ -21,6 +22,7 @@ import (
 	eventstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/event"
 	gameconfigstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/gameconfig"
 	missionstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/mission"
+	onboardingstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/onboarding"
 	planetstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/planet"
 	ratingstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/rating"
 	researchstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/research"
@@ -69,6 +71,7 @@ func run() error {
 	researchStorage := researchstorage.New(db)
 	ratingStorage := ratingstorage.New(db)
 	gameConfigStorage := gameconfigstorage.New(db)
+	onboardingStorage := onboardingstorage.New(db)
 
 	// initialize registry
 	reg, err := registry.New(ctx, db.Pool)
@@ -88,6 +91,8 @@ func run() error {
 	systemService := systemservice.New(planetStorage, systemStorage)
 	traderService := traderservice.New(txManager, planetStorage, resourceRepo, reg)
 	systemTimeService := systemtimeservice.New()
+	onboardingService := onboardingservice.New(txManager, onboardingStorage, resourceRepo, reg)
+
 	gameConfigService, err := gameconfigservice.New(ctx, gameConfigStorage)
 	if err != nil {
 		return fmt.Errorf("gameconfigservice.New(): %w", err)
@@ -109,12 +114,14 @@ func run() error {
 		gameConfigService,
 		traderService,
 		systemTimeService,
+		onboardingService,
 	)
 
 	shutdownFunc, err := httpServer.Start(ctx, cfg.HTTPServer)
 	if err != nil {
 		return fmt.Errorf("httpServer.Start(): %w", err)
 	}
+
 	app.AddGracefulFunc(shutdownFunc)
 
 	// initialize gRPC server
@@ -124,6 +131,7 @@ func run() error {
 	if err != nil {
 		return fmt.Errorf("grpcServer.Start(): %w", err)
 	}
+
 	app.AddGracefulFunc(shutdownFunc)
 
 	return app.WaitAndShutdown(ctx)

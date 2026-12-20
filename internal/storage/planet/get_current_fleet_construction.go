@@ -28,8 +28,11 @@ func (r *PlanetStorage) GetCurrentFleetConstruction(ctx context.Context, planetI
 	}
 	defer rows.Close()
 
-	var fleetConstruction models.FleetUnitConstructionInfo
-	var startedAt, finishedAt time.Time
+	var (
+		fleetConstruction     models.FleetUnitConstructionInfo
+		startedAt, finishedAt time.Time
+	)
+
 	if rows.Next() {
 		err = rows.Scan(
 			&fleetConstruction.FleetID,

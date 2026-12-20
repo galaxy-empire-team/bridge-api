@@ -30,10 +30,14 @@ func (r *PlanetStorage) GetAllUserPlanets(ctx context.Context, userID uuid.UUID)
 	}
 	defer rows.Close()
 
-	var planets []models.Planet
-	var colonizedAt time.Time
+	var (
+		planets     []models.Planet
+		colonizedAt time.Time
+	)
+
 	for rows.Next() {
 		var planet models.Planet
+
 		err = rows.Scan(
 			&planet.ID,
 			&planet.Coordinates.X,

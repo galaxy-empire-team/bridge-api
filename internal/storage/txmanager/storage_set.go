@@ -5,11 +5,12 @@ import (
 
 	eventstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/event"
 	missionstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/mission"
+	onboardingstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/onboarding"
 	planetstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/planet"
 	researchstorage "github.com/galaxy-empire-team/bridge-api/internal/storage/research"
 )
 
-// I don't want to write boilerplate stuff, embed all storages ^_^
+// I don't want to write boilerplate stuff, embed all storages ^_^.
 type planetMissionStorageSet struct {
 	*planetstorage.PlanetStorage
 	*missionstorage.MissionStorage
@@ -53,6 +54,18 @@ type planetStorageSet struct {
 func newPlanetStorageSet(tx pgx.Tx) planetStorageSet {
 	return planetStorageSet{
 		PlanetStorage: planetstorage.New(tx),
+	}
+}
+
+type onboardingStorageSet struct {
+	*planetstorage.PlanetStorage
+	*onboardingstorage.OnboardingStorage
+}
+
+func newOnboardingStorageSet(tx pgx.Tx) onboardingStorageSet {
+	return onboardingStorageSet{
+		PlanetStorage:     planetstorage.New(tx),
+		OnboardingStorage: onboardingstorage.New(tx),
 	}
 }
 

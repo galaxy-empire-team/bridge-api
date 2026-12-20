@@ -18,6 +18,7 @@ func (r *PlanetStorage) GetIDByCoordinates(ctx context.Context, coordinates mode
 	`
 
 	var id uuid.UUID
+
 	err := r.DB.QueryRow(ctx, getIDQuery, coordinates.X, coordinates.Y, coordinates.Z).Scan(&id)
 	if err != nil {
 		return uuid.Nil, fmt.Errorf("DB.QueryRow.Scan(): %w", err)

@@ -13,5 +13,6 @@ type CreatePlanetRequest struct {
 
 type GetUserResourcesResponse struct {
 	models.UserResources
+
 	Boosts []models.UserBoost
 }

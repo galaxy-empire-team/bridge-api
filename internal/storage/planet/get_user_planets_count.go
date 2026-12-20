@@ -15,6 +15,7 @@ func (r *PlanetStorage) GetUserPlanetsCount(ctx context.Context, userID uuid.UUI
 	`
 
 	var count uint8
+
 	err := r.DB.QueryRow(ctx, getAllUserPlanetsQuery, userID).Scan(&count)
 	if err != nil {
 		return 0, fmt.Errorf("DB.QueryRow().Scan(): %w", err)

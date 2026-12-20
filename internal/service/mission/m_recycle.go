@@ -21,6 +21,7 @@ func (s *Service) Recycle(ctx context.Context, mission models.MissionStart) (mod
 	if err != nil {
 		return models.UserMission{}, fmt.Errorf("planetStorage.CheckPlanetExists(): %w", err)
 	}
+
 	if !planetExists && !s.isPlanetNPC(mission.PlanetTo.Z) {
 		return models.UserMission{}, models.ErrPlanetNotFound
 	}
@@ -29,6 +30,7 @@ func (s *Service) Recycle(ctx context.Context, mission models.MissionStart) (mod
 	if err != nil {
 		return models.UserMission{}, fmt.Errorf("planetStorage.GetDebris(): %w", err)
 	}
+
 	if debris.Metal == 0 && debris.Crystal == 0 {
 		return models.UserMission{}, models.ErrNoDebrisFound
 	}
@@ -83,6 +85,7 @@ func (s *Service) validateRecycleFleet(fleet []models.FleetUnitCount, cargo mode
 	if err != nil {
 		return fmt.Errorf("registry.GetFleetUnitStatsByID(): %w", err)
 	}
+
 	if fleetUnitStats.Type != consts.FleetUnitTypeRecycler {
 		return models.ErrInvalidShipTypeForRecycleMission
 	}

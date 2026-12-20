@@ -20,6 +20,7 @@ func (r *PlanetStorage) GetPlanetCoordinatesById(ctx context.Context, planetID u
 	`
 
 	var coordinates models.Coordinates
+
 	err := r.DB.QueryRow(ctx, getPlanetCoordinatesByIdQuery, planetID).Scan(&coordinates.X, &coordinates.Y, &coordinates.Z)
 	if err != nil {
 		return models.Coordinates{}, fmt.Errorf("DB.QueryRow(): %w", err)

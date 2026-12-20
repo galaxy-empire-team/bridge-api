@@ -26,8 +26,11 @@ func (r *PlanetStorage) GetCurrentBuilds(ctx context.Context, planetID uuid.UUID
 	}
 	defer rows.Close()
 
-	var builds []models.BuildingInProgress
-	var startedAt, finishedAt time.Time
+	var (
+		builds                []models.BuildingInProgress
+		startedAt, finishedAt time.Time
+	)
+
 	for rows.Next() {
 		var b models.BuildingInProgress
 		if err := rows.Scan(&b.BuildingID, &startedAt, &finishedAt); err != nil {

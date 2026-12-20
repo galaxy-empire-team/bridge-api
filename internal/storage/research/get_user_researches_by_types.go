@@ -26,9 +26,13 @@ func (r *ResearchStorage) GetUserResearchesByTypes(ctx context.Context, userID u
 	defer rows.Close()
 
 	researchesByType := make(map[consts.ResearchType]consts.ResearchID)
+
 	for rows.Next() {
-		var researchID consts.ResearchID
-		var researchType consts.ResearchType
+		var (
+			researchID   consts.ResearchID
+			researchType consts.ResearchType
+		)
+
 		err = rows.Scan(&researchID, &researchType)
 		if err != nil {
 			return nil, fmt.Errorf("DB.QueryRow.Scan(): %w", err)

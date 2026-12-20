@@ -26,8 +26,10 @@ func (r *PlanetStorage) GetFleetForUpdate(ctx context.Context, planetID uuid.UUI
 	defer rows.Close()
 
 	var fleet []models.FleetUnitCount
+
 	for rows.Next() {
 		var fleetUnit models.FleetUnitCount
+
 		err = rows.Scan(
 			&fleetUnit.ID,
 			&fleetUnit.Count,

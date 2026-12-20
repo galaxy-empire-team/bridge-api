@@ -42,8 +42,10 @@ func (s *MissionStorage) GetCurrentUserMissions(ctx context.Context, userID uuid
 		startedAt  time.Time
 		finishedAt time.Time
 	)
+
 	for rows.Next() {
 		var mission models.UserMission
+
 		err = rows.Scan(
 			&mission.ID,
 			&previousID,
@@ -64,6 +66,7 @@ func (s *MissionStorage) GetCurrentUserMissions(ctx context.Context, userID uuid
 		}
 
 		mission.StartedAt = startedAt.UTC()
+
 		mission.FinishedAt = finishedAt.UTC()
 		if previousID != nil {
 			mission.PreviousID = *previousID

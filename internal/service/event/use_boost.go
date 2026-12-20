@@ -26,6 +26,7 @@ func (s *Service) useBoost(ctx context.Context, userID uuid.UUID, boost models.U
 	}
 
 	userBoostCount.Count -= boost.Count
+
 	err = txStorages.SetBoost(ctx, userID, userBoostCount)
 	if err != nil {
 		return 0, fmt.Errorf("txStorages.SetBoost(): %w", err)

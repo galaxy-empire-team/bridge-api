@@ -9,7 +9,7 @@ import (
 	"github.com/galaxy-empire-team/bridge-api/pkg/consts"
 )
 
-// GetPlanetMinesProduction retrieves mine information from the target planet's buildings
+// GetPlanetMinesProduction retrieves mine information from the target planet's buildings.
 func (s *PlanetStorage) GetPlanetMinesProduction(ctx context.Context, planetID uuid.UUID) (map[consts.BuildingType]uint64, error) {
 	const getMineInfoQuery = `
 		SELECT 
@@ -31,9 +31,12 @@ func (s *PlanetStorage) GetPlanetMinesProduction(ctx context.Context, planetID u
 	defer rows.Close()
 
 	minesProduction := make(map[consts.BuildingType]uint64)
+
 	for rows.Next() {
-		var buildingType consts.BuildingType
-		var productionS uint64
+		var (
+			buildingType consts.BuildingType
+			productionS  uint64
+		)
 
 		err = rows.Scan(&buildingType, &productionS)
 		if err != nil {

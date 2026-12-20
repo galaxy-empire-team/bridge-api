@@ -36,6 +36,7 @@ func (r *Repository) GetBuildingsByTypes(ctx context.Context, planetID uuid.UUID
 	}
 
 	res := make(map[consts.BuildingType]registry.BuildingStats)
+
 	for _, buildingType := range buildingTypes {
 		buildingID, ok := buildingTypeToID[buildingType]
 		if !ok {

@@ -23,7 +23,9 @@ func (r *PlanetStorage) GetFullMoonInfo(ctx context.Context, planetID uuid.UUID)
 	`
 
 	var activateUntill *time.Time
+
 	moonInfo := models.MoonInfo{PlanetID: planetID}
+
 	err := r.DB.QueryRow(ctx, getMoonInfoQuery, planetID).Scan(
 		&moonInfo.HasMoon,
 		&activateUntill,

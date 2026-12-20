@@ -24,11 +24,13 @@ func (s *EventStorage) GetResearchEventForUpdate(ctx context.Context, userID uui
 		`
 
 	var researchEvent models.EventFinishTime
+
 	err := s.DB.QueryRow(ctx, getResearchEventForUpdateQuery, userID, researchID).Scan(&researchEvent.EventID, &researchEvent.StartedAt, &researchEvent.FinishedAt)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return models.EventFinishTime{}, models.ErrEventIsNotScheduled
 		}
+
 		return models.EventFinishTime{}, fmt.Errorf("DB.QueryRow.Scan(): %w", err)
 	}
 

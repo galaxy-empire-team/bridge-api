@@ -17,7 +17,7 @@ const (
 	userLoginKey = "userLogin"
 )
 
-// TODO: use grpc to auth API instead of using login in access token
+// TODO: use grpc to auth API instead of using login in access token.
 type ClaimsWithUserLogin struct {
 	UserLogin string `json:"subl"`
 	jwt.RegisteredClaims
@@ -52,7 +52,7 @@ func Authorization(publicKeyBase64 string) (func(c *gin.Context), error) {
 		token, err := jwt.ParseWithClaims(
 			parts[1],
 			&ClaimsWithUserLogin{},
-			func(token *jwt.Token) (interface{}, error) {
+			func(token *jwt.Token) (any, error) {
 				return publicKey, nil
 			},
 			jwt.WithValidMethods([]string{jwt.SigningMethodRS256.Alg()}),
@@ -60,7 +60,7 @@ func Authorization(publicKeyBase64 string) (func(c *gin.Context), error) {
 		)
 		if err != nil {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, ErrorResponse{
-				Err: fmt.Sprintf("invalid token: %s", err.Error()),
+				Err: "invalid token: " + err.Error(),
 			})
 
 			return
@@ -83,7 +83,7 @@ func Authorization(publicKeyBase64 string) (func(c *gin.Context), error) {
 			return
 		}
 
-		c.Set(userIDKey, claims.RegisteredClaims.Subject)
+		c.Set(userIDKey, claims.Subject)
 		c.Set(userLoginKey, claims.UserLogin)
 	}, nil
 }

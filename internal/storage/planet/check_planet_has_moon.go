@@ -16,6 +16,7 @@ func (s *PlanetStorage) CheckPlanetHasMoon(ctx context.Context, planetID uuid.UU
 	`
 
 	var hasMoon bool
+
 	err := s.DB.QueryRow(ctx, getPlanetHasMoonQuery, planetID).Scan(&hasMoon)
 	if err != nil {
 		return false, fmt.Errorf("DB.QueryRow(): %w", err)

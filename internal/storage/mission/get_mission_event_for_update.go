@@ -29,6 +29,7 @@ func (s *MissionStorage) GetMissionForUpdate(ctx context.Context, userID uuid.UU
 	`
 
 	var cancelMission models.CancelMission
+
 	err := s.DB.QueryRow(ctx, getMissionForUpdateQuery, id, userID).Scan(
 		&cancelMission.ID,
 		&cancelMission.PlanetFrom.X,
@@ -48,5 +49,6 @@ func (s *MissionStorage) GetMissionForUpdate(ctx context.Context, userID uuid.UU
 
 		return models.CancelMission{}, fmt.Errorf("DB.QueryRow.Scan(): %w", err)
 	}
+
 	return cancelMission, nil
 }

@@ -21,6 +21,7 @@ func (s *Service) Spy(ctx context.Context, mission models.MissionStart) (models.
 	if err != nil {
 		return models.UserMission{}, fmt.Errorf("planetStorage.CheckPlanetExists(): %w", err)
 	}
+
 	if !planetExists && !s.isPlanetNPC(mission.PlanetTo.Z) {
 		return models.UserMission{}, models.ErrPlanetNotFound
 	}
@@ -75,6 +76,7 @@ func (s *Service) validateSpyFleet(ctx context.Context, fleet []models.FleetUnit
 	if err != nil {
 		return fmt.Errorf("registry.GetFleetUnitStatsByID(): %w", err)
 	}
+
 	if fleetUnitStats.Type != consts.FleetUnitTypeScout {
 		return models.ErrInvalidShipTypeForSpyMission
 	}

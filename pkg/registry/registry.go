@@ -12,15 +12,16 @@ import (
 )
 
 type Registry struct {
-	buildings     map[consts.BuildingID]BuildingStats
-	fleet         map[consts.FleetUnitID]FleetUnitStats
-	researches    map[consts.ResearchID]ResearchStats
-	missions      map[consts.MissionID]consts.MissionType
-	notifications map[consts.NotificationID]consts.NotificationType
-	boosts        map[consts.BoostID]BoostStats
-	moonBoosts    map[consts.MoonBoostID]MoonBoostStats
-	npcStats      map[consts.PlanetPositionZ]NPCStats
-	traderStats   map[consts.TraderItemID]TraderItemStats
+	buildings        map[consts.BuildingID]BuildingStats
+	fleet            map[consts.FleetUnitID]FleetUnitStats
+	researches       map[consts.ResearchID]ResearchStats
+	missions         map[consts.MissionID]consts.MissionType
+	notifications    map[consts.NotificationID]consts.NotificationType
+	boosts           map[consts.BoostID]BoostStats
+	moonBoosts       map[consts.MoonBoostID]MoonBoostStats
+	npcStats         map[consts.PlanetPositionZ]NPCStats
+	traderStats      map[consts.TraderItemID]TraderItemStats
+	onboardingStages map[consts.OnboardingID]OnboardingStage
 
 	zeroLvlBuildings  map[consts.BuildingType]consts.BuildingID
 	zeroLvlResearches map[consts.ResearchType]consts.ResearchID
@@ -74,6 +75,11 @@ func New(ctx context.Context, connPool *pgxpool.Pool) (*Registry, error) {
 		return nil, fmt.Errorf("fillTraderStats(): %w", err)
 	}
 
+	err = r.fillOnboardingStages(ctx, connPool)
+	if err != nil {
+		return nil, fmt.Errorf("fillOnboardingStages(): %w", err)
+	}
+
 	return r, nil
 }
 
@@ -99,8 +105,10 @@ func (r *Registry) fillBuildingStats(ctx context.Context, pool *pgxpool.Pool) er
 	`
 
 	var bonuses buildingBonuses
+
 	r.buildings = make(map[consts.BuildingID]BuildingStats)
 	r.zeroLvlBuildings = make(map[consts.BuildingType]consts.BuildingID)
+
 	rows, err := pool.Query(ctx, getBuildingStatsQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
@@ -108,6 +116,7 @@ func (r *Registry) fillBuildingStats(ctx context.Context, pool *pgxpool.Pool) er
 
 	for rows.Next() {
 		var BuildingStats BuildingStats
+
 		err = rows.Scan(
 			&BuildingStats.ID,
 			&BuildingStats.Type,
@@ -127,11 +136,7 @@ func (r *Registry) fillBuildingStats(ctx context.Context, pool *pgxpool.Pool) er
 			r.zeroLvlBuildings[BuildingStats.Type] = BuildingStats.ID
 		}
 
-		BuildingStats.Bonuses = BuildingBonuses{
-			FleetBuildSpeed: bonuses.FleetBuildSpeed,
-			ResearchSpeed:   bonuses.ResearchSpeed,
-			BuildSpeed:      bonuses.BuildSpeed,
-		}
+		BuildingStats.Bonuses = BuildingBonuses(bonuses)
 
 		r.buildings[BuildingStats.ID] = BuildingStats
 	}
@@ -161,6 +166,7 @@ func (r *Registry) fillFleetStats(ctx context.Context, pool *pgxpool.Pool) error
 	`
 
 	r.fleet = make(map[consts.FleetUnitID]FleetUnitStats)
+
 	rows, err := pool.Query(ctx, getFleetStatsQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
@@ -168,6 +174,7 @@ func (r *Registry) fillFleetStats(ctx context.Context, pool *pgxpool.Pool) error
 
 	for rows.Next() {
 		var fleetUnitStats FleetUnitStats
+
 		err = rows.Scan(
 			&fleetUnitStats.ID,
 			&fleetUnitStats.Type,
@@ -196,7 +203,7 @@ func (r *Registry) fillFleetStats(ctx context.Context, pool *pgxpool.Pool) error
 }
 
 type researchBonuses struct {
-	AvaliableColonizePlanetCount uint8   `json:"availiable_colonize_count"`
+	AvaliableColonizePlanetCount uint8   `json:"available_colonize_count"`
 	ProductionSpeedMuliplier     float32 `json:"resource_gain_multiplier"`
 	FleetCostReduce              float32 `json:"fleet_cost_reduce_percent"`
 	FleetConstructTimeReduce     float32 `json:"fleet_construct_time_reduce_percent"`
@@ -220,9 +227,12 @@ func (r *Registry) fillResearchStats(ctx context.Context, pool *pgxpool.Pool) er
 			research_time_s
 		FROM session_beta.s_researches;
 	`
+
 	var bonuses researchBonuses
+
 	r.researches = make(map[consts.ResearchID]ResearchStats)
 	r.zeroLvlResearches = make(map[consts.ResearchType]consts.ResearchID)
+
 	rows, err := pool.Query(ctx, getResearchStatsQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
@@ -230,6 +240,7 @@ func (r *Registry) fillResearchStats(ctx context.Context, pool *pgxpool.Pool) er
 
 	for rows.Next() {
 		var researchStats ResearchStats
+
 		err = rows.Scan(
 			&researchStats.ID,
 			&researchStats.Type,
@@ -278,14 +289,18 @@ func (r *Registry) fillNotificationMapping(ctx context.Context, pool *pgxpool.Po
 	`
 
 	r.notifications = make(map[consts.NotificationID]consts.NotificationType)
+
 	rows, err := pool.Query(ctx, getNotificationMappingQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
 	}
 
 	for rows.Next() {
-		var id consts.NotificationID
-		var notificationType consts.NotificationType
+		var (
+			id               consts.NotificationID
+			notificationType consts.NotificationType
+		)
+
 		err = rows.Scan(
 			&id,
 			&notificationType,
@@ -313,14 +328,18 @@ func (r *Registry) fillMissionMapping(ctx context.Context, pool *pgxpool.Pool) e
 	`
 
 	r.missions = make(map[consts.MissionID]consts.MissionType)
+
 	rows, err := pool.Query(ctx, getMissionMappingQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
 	}
 
 	for rows.Next() {
-		var id consts.MissionID
-		var missionType consts.MissionType
+		var (
+			id          consts.MissionID
+			missionType consts.MissionType
+		)
+
 		err = rows.Scan(
 			&id,
 			&missionType,
@@ -364,6 +383,7 @@ func (r *Registry) fillNPCStats(ctx context.Context, pool *pgxpool.Pool) error {
 	`
 
 	r.npcStats = make(map[consts.PlanetPositionZ]NPCStats)
+
 	rows, err := pool.Query(ctx, getMissionMappingQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
@@ -374,8 +394,10 @@ func (r *Registry) fillNPCStats(ctx context.Context, pool *pgxpool.Pool) error {
 		lootFleet []fleetCount
 		resources resources
 	)
+
 	for rows.Next() {
 		var stat NPCStats
+
 		err = rows.Scan(
 			&stat.Tier,
 			&stat.Name,
@@ -390,17 +412,11 @@ func (r *Registry) fillNPCStats(ctx context.Context, pool *pgxpool.Pool) error {
 		}
 
 		stat.Fleet = lo.Map(fleet, func(f fleetCount, _ int) FleetUnitCount {
-			return FleetUnitCount{
-				ID:    f.ID,
-				Count: f.Count,
-			}
+			return FleetUnitCount(f)
 		})
 
 		stat.LootFleet = lo.Map(lootFleet, func(f fleetCount, _ int) FleetUnitCount {
-			return FleetUnitCount{
-				ID:    f.ID,
-				Count: f.Count,
-			}
+			return FleetUnitCount(f)
 		})
 
 		stat.Resources = Resources{
@@ -429,6 +445,7 @@ func (r *Registry) fillBoostStats(ctx context.Context, pool *pgxpool.Pool) error
 	`
 
 	r.boosts = make(map[consts.BoostID]BoostStats)
+
 	rows, err := pool.Query(ctx, getBoostStatsQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
@@ -436,6 +453,7 @@ func (r *Registry) fillBoostStats(ctx context.Context, pool *pgxpool.Pool) error
 
 	for rows.Next() {
 		var boostStats BoostStats
+
 		err = rows.Scan(
 			&boostStats.ID,
 			&boostStats.Tier,
@@ -465,6 +483,7 @@ func (r *Registry) fillMoonBoostStats(ctx context.Context, pool *pgxpool.Pool) e
 	`
 
 	r.moonBoosts = make(map[consts.MoonBoostID]MoonBoostStats)
+
 	rows, err := pool.Query(ctx, getMoonBoostStatsQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
@@ -472,6 +491,7 @@ func (r *Registry) fillMoonBoostStats(ctx context.Context, pool *pgxpool.Pool) e
 
 	for rows.Next() {
 		var moonBoostStats MoonBoostStats
+
 		err = rows.Scan(
 			&moonBoostStats.ID,
 			&moonBoostStats.MatterCost,
@@ -520,6 +540,7 @@ func (r *Registry) fillTraderStats(ctx context.Context, pool *pgxpool.Pool) erro
 	`
 
 	r.traderStats = make(map[consts.TraderItemID]TraderItemStats)
+
 	rows, err := pool.Query(ctx, getTraderStatsQuery)
 	if err != nil {
 		return fmt.Errorf("pool.Query(): %w", err)
@@ -545,36 +566,31 @@ func (r *Registry) fillTraderStats(ctx context.Context, pool *pgxpool.Pool) erro
 		switch traderStats.ItemType {
 		case consts.TraderItemTypeBoost:
 			var boost traderItemBoost
+
 			err = json.Unmarshal(item, &boost)
 			if err != nil {
 				return fmt.Errorf("json.Unmarshal(): %w", err)
 			}
 
-			traderStats.Item = TraderItemBoost{
-				ID:    boost.ID,
-				Count: boost.Count,
-			}
+			traderStats.Item = TraderItemBoost(boost)
 		case consts.TraderItemTypeSpaceship:
 			var spaceship traderItemSpaceship
+
 			err = json.Unmarshal(item, &spaceship)
 			if err != nil {
 				return fmt.Errorf("json.Unmarshal(): %w", err)
 			}
 
-			traderStats.Item = TraderItemSpaceship{
-				ID:    spaceship.ID,
-				Count: spaceship.Count,
-			}
+			traderStats.Item = TraderItemSpaceship(spaceship)
 		case consts.TraderItemTypeAutoMistLaunch:
 			var autoMistLaunch traderItemAutoMistLaunch
+
 			err = json.Unmarshal(item, &autoMistLaunch)
 			if err != nil {
 				return fmt.Errorf("json.Unmarshal(): %w", err)
 			}
 
-			traderStats.Item = TraderItemAutoMistLaunch{
-				Count: autoMistLaunch.Count,
-			}
+			traderStats.Item = TraderItemAutoMistLaunch(autoMistLaunch)
 		case consts.TraderItemTypeMoon:
 			traderStats.Item = TraderItemMoon{}
 		default:
@@ -582,6 +598,85 @@ func (r *Registry) fillTraderStats(ctx context.Context, pool *pgxpool.Pool) erro
 		}
 
 		r.traderStats[traderStats.ID] = traderStats
+	}
+
+	if err = rows.Err(); err != nil {
+		return fmt.Errorf("rows.Err(): %w", err)
+	}
+
+	return nil
+}
+
+type onboardingTask struct {
+	Type   consts.OnboardingTaskType   `json:"type"`
+	ID     uint64                      `json:"id"`
+	Count  uint64                      `json:"count"`
+	Action consts.OnboardingTypeAction `json:"action"`
+}
+
+type onboardingResources struct {
+	Metal   uint64 `json:"metal"`
+	Crystal uint64 `json:"crystal"`
+	Gas     uint64 `json:"gas"`
+	Matter  uint64 `json:"matter"`
+	Doreye  uint64 `json:"doreye"`
+}
+
+type onboardingReward struct {
+	Resources onboardingResources `json:"resources"`
+	Fleet     []fleetCount        `json:"fleet"`
+}
+
+func (r *Registry) fillOnboardingStages(ctx context.Context, pool *pgxpool.Pool) error {
+	const getOnboardingStagesQuery = `
+		SELECT
+			id,
+			tasks,
+			rewards
+		FROM session_beta.s_onboardings;
+	`
+
+	r.onboardingStages = make(map[consts.OnboardingID]OnboardingStage)
+
+	rows, err := pool.Query(ctx, getOnboardingStagesQuery)
+	if err != nil {
+		return fmt.Errorf("pool.Query(): %w", err)
+	}
+
+	for rows.Next() {
+		var (
+			onboardingStage OnboardingStage
+			tasks           []onboardingTask
+			rewards         onboardingReward
+		)
+
+		err = rows.Scan(
+			&onboardingStage.ID,
+			&tasks,
+			&rewards,
+		)
+		if err != nil {
+			return fmt.Errorf("rows.Scan(): %w", err)
+		}
+
+		onboardingStage.Tasks = lo.Map(tasks, func(task onboardingTask, _ int) OnboardingTask {
+			return OnboardingTask(task)
+		})
+
+		onboardingStage.Rewards = OnboardingReward{
+			Resources: Resources{
+				Metal:   rewards.Resources.Metal,
+				Crystal: rewards.Resources.Crystal,
+				Gas:     rewards.Resources.Gas,
+				Matter:  rewards.Resources.Matter,
+				Doreye:  rewards.Resources.Doreye,
+			},
+			Fleet: lo.Map(rewards.Fleet, func(f fleetCount, _ int) FleetUnitCount {
+				return FleetUnitCount(f)
+			}),
+		}
+
+		r.onboardingStages[onboardingStage.ID] = onboardingStage
 	}
 
 	if err = rows.Err(); err != nil {

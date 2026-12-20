@@ -23,6 +23,7 @@ func (r *EventStorage) GetBoostByIDForUpdate(ctx context.Context, userID uuid.UU
 	`
 
 	var boost models.UserBoost
+
 	err := r.DB.QueryRow(ctx, getBoostByIDQuery, userID, boostID).Scan(&boost.ID, &boost.Count)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

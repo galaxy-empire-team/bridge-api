@@ -36,5 +36,6 @@ func (s *MissionStorage) CancelMissionEvent(ctx context.Context, event models.Ca
 	if err != nil {
 		return fmt.Errorf("DB.Exec(): %w", err)
 	}
+
 	return nil
 }

@@ -13,6 +13,7 @@ func (r *RatingStorage) GetLatestVersion(ctx context.Context, versionType string
 	`
 
 	var version *uint32
+
 	err := r.DB.QueryRow(ctx, getLatestVersionQuery, versionType).Scan(&version)
 	if err != nil {
 		return 0, fmt.Errorf("DB.QueryRow.Scan(): %w", err)

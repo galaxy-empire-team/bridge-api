@@ -18,7 +18,7 @@ func (r *Repository) RecalcResources(ctx context.Context, userID uuid.UUID, plan
 }
 
 // RecalcResourcesWithUpdatedTime recalculates the resources of a planet based on the time since the last update.
-// Recalcs using the provided updatedAt time. Use this before any operation that changes resources
+// Recalcs using the provided updatedAt time. Use this before any operation that changes resources.
 func (r *Repository) RecalcResourcesWithUpdatedTime(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, updatedAt time.Time) error {
 	industrialTechStat, err := r.GetResearchByType(ctx, userID, consts.ResearchTypeIndustrialTechnology)
 	if err != nil {

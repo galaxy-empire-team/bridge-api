@@ -18,6 +18,7 @@ func (s *Service) GetMoonInfo(ctx context.Context, userID uuid.UUID, planetID uu
 	if err != nil {
 		return models.MoonInfo{}, fmt.Errorf("CheckPlanetHasMoon(): %w", err)
 	}
+
 	if !hasMoon {
 		return models.MoonInfo{
 			PlanetID: planetID,

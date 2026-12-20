@@ -24,8 +24,10 @@ func (r *PlanetStorage) GetAllPlanetBuildings(ctx context.Context, planetID uuid
 	defer rows.Close()
 
 	var buildingIDs []consts.BuildingID
+
 	for rows.Next() {
 		var buildingID consts.BuildingID
+
 		err = rows.Scan(&buildingID)
 		if err != nil {
 			return nil, fmt.Errorf("DB.QueryRow.Scan(): %w", err)

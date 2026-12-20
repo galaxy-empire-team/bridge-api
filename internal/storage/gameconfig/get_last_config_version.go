@@ -17,6 +17,7 @@ func (s *Storage) GetLastConfigVersion(ctx context.Context) (models.GameConfig, 
 	`
 
 	var gameConfig models.GameConfig
+
 	err := s.DB.QueryRow(ctx, getConfigByVersionQuery).Scan(&gameConfig.Version, &gameConfig.Config)
 	if err != nil {
 		return models.GameConfig{}, fmt.Errorf("DB.QueryRow(): %w", err)

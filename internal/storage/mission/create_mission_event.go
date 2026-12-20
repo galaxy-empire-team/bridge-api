@@ -53,6 +53,7 @@ func (s *MissionStorage) CreateMissionEvent(ctx context.Context, missionEvent mo
 	}
 
 	var eventID uint64
+
 	err = s.DB.QueryRow(ctx, createEventQuery,
 		missionEvent.MissionID,
 		missionEvent.UserID,

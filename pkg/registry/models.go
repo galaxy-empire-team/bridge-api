@@ -94,7 +94,7 @@ type MoonBoostStats struct {
 	DurationS  uint64
 }
 
-// --- Trader items ---
+// --- Trader items ---.
 type TraderItemStats struct {
 	ID       consts.TraderItemID
 	ItemType consts.TraderItemType
@@ -102,7 +102,7 @@ type TraderItemStats struct {
 	Item     any
 }
 
-// Item in traderStats are cast to one of these types:
+// Item in traderStats are cast to one of these types:.
 type TraderItemMoon struct{}
 
 type TraderItemBoost struct {
@@ -117,4 +117,22 @@ type TraderItemSpaceship struct {
 
 type TraderItemAutoMistLaunch struct {
 	Count uint64
+}
+
+type OnboardingStage struct {
+	ID      consts.OnboardingID
+	Tasks   []OnboardingTask
+	Rewards OnboardingReward
+}
+
+type OnboardingTask struct {
+	Type   consts.OnboardingTaskType
+	ID     uint64
+	Count  uint64
+	Action consts.OnboardingTypeAction
+}
+
+type OnboardingReward struct {
+	Resources Resources
+	Fleet     []FleetUnitCount
 }

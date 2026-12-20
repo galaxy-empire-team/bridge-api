@@ -19,6 +19,7 @@ func (s *EventStorage) DeleteFleetConstructionEvent(ctx context.Context, planetI
 		`
 
 	var resources models.Resources
+
 	err := s.DB.QueryRow(ctx, deleteFleetConstructionEventQuery, planetID).Scan(&resources.Metal, &resources.Crystal, &resources.Gas)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

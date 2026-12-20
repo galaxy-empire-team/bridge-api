@@ -23,6 +23,7 @@ func (s *EventStorage) GetFleetConstructionEventForUpdate(ctx context.Context, p
 		`
 
 	var fleetConstructionEvent models.EventFinishTime
+
 	err := s.DB.QueryRow(ctx, getFleetConstructionEventForUpdateQuery, planetID).Scan(
 		&fleetConstructionEvent.EventID,
 		&fleetConstructionEvent.StartedAt,

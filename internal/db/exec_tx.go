@@ -9,7 +9,7 @@ import (
 )
 
 func (cp *ConnPool) ExecTx(ctx context.Context, fn func(ctx context.Context, tx pgx.Tx) error) error {
-	tx, err := cp.Pool.Begin(ctx)
+	tx, err := cp.Begin(ctx)
 	if err != nil {
 		return fmt.Errorf("pool.Begin(): %w", err)
 	}

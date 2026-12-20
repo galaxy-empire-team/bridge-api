@@ -12,7 +12,7 @@ import (
 )
 
 // Storages accept the DB interface instead of concrete *pgxpool.Pool
-// I use this to be able to replace it inside the txManager
+// I use this to be able to replace it inside the txManager.
 type DB interface {
 	Exec(ctx context.Context, sql string, arguments ...any) (pgconn.CommandTag, error)
 	Query(ctx context.Context, sql string, args ...any) (pgx.Rows, error)

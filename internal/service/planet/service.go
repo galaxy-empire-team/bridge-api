@@ -43,7 +43,7 @@ type repository interface {
 	RecalcResourcesWithUpdatedTime(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, updatedAt time.Time) error
 }
 
-// Separate storage methods that executes inside a transaction
+// Separate storage methods that executes inside a transaction.
 type TxStorages interface {
 	GetUserResourcesForUpdate(ctx context.Context, userID uuid.UUID) (models.UserResources, error)
 	SetUserMatter(ctx context.Context, userID uuid.UUID, matter uint64) error

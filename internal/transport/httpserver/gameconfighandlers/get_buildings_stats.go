@@ -22,6 +22,7 @@ func GetBuildingStats(gameConfigService GameConfigService) func(c *gin.Context) 
 			c.JSON(http.StatusInternalServerError, ErrorResponse{
 				Err: err.Error(),
 			})
+
 			return
 		}
 

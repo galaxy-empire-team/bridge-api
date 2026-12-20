@@ -18,6 +18,7 @@ func (r *PlanetStorage) GetMistLaunches(ctx context.Context, userID uuid.UUID) (
 	`
 
 	var count uint64
+
 	err := r.DB.QueryRow(ctx, getMistLaunchesQuery, userID).Scan(&count)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

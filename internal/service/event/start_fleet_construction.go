@@ -28,6 +28,7 @@ func (s *Service) StartFleetConstruction(ctx context.Context, userID uuid.UUID, 
 	if err != nil {
 		return models.FleetUnitConstructionInfo{}, fmt.Errorf("planetStorage.CheckFleetConstruction(): %w", err)
 	}
+
 	if fleetConstructionInProgress {
 		return models.FleetUnitConstructionInfo{}, models.ErrFleetConstructionInProgress
 	}
@@ -122,6 +123,7 @@ func (s *Service) calculateSpeedMultiplier(ctx context.Context, userID uuid.UUID
 	}
 
 	speedMultiplier := baseFleetConstructionSpeedMultiplier
+
 	if moonInfo.HasMoon {
 		if moonInfo.ActivateUntill.After(time.Now().UTC()) {
 			speedMultiplier = baseFleetConstructionSpeedMultiplier + consts.ActiveFleetConstructionMoonSpeedMultiplier

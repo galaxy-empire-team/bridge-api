@@ -28,6 +28,7 @@ func (s *Service) Colonize(ctx context.Context, mission models.MissionStart) (mo
 	if err != nil {
 		return models.UserMission{}, fmt.Errorf("planetStorage.CheckPlanetExists(): %w", err)
 	}
+
 	if planetExists {
 		return models.UserMission{}, models.ErrColonizePlanetAlreadyExists
 	}
@@ -100,6 +101,7 @@ func (s *Service) validateColonizeFleet(fleet []models.FleetUnitCount, cargo mod
 	if err != nil {
 		return fmt.Errorf("registry.GetFleetUnitStatsByID(): %w", err)
 	}
+
 	if fleetUnitStats.Type != consts.FleetUnitTypeColonyShip {
 		return models.ErrInvalidShipTypeForColonization
 	}

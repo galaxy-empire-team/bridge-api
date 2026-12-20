@@ -24,6 +24,7 @@ func GetRating(ratingService RatingService) func(c *gin.Context) {
 			c.JSON(http.StatusInternalServerError, ErrorResponse{
 				Err: err.Error(),
 			})
+
 			return
 		}
 

@@ -20,7 +20,7 @@ type planetStorage interface {
 	GetPlanetBuildingsByTypes(ctx context.Context, planetID uuid.UUID, buildingTypes []consts.BuildingType) (map[consts.BuildingType]consts.BuildingID, error)
 }
 
-// Separate storage methods that executes inside a transaction
+// Separate storage methods that executes inside a transaction.
 type TxStorages interface {
 	GetResourcesForUpdate(ctx context.Context, planetID uuid.UUID) (models.Resources, error)
 	SetResources(ctx context.Context, planetID uuid.UUID, updatedResources models.Resources) error

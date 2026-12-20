@@ -8,6 +8,7 @@ import (
 
 func (s *Service) calculateTotalResources(fleet []models.FleetUnitCount, cargo models.Resources) (models.Resources, error) {
 	var gasStartCost uint64
+
 	for _, unit := range fleet {
 		unitStats, err := s.registry.GetFleetUnitStatsByID(unit.ID)
 		if err != nil {

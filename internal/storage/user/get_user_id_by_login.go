@@ -19,6 +19,7 @@ func (r *UserStorage) GetUserIDByLogin(ctx context.Context, login string) (uuid.
 	`
 
 	var userID uuid.UUID
+
 	err := r.DB.QueryRow(ctx, getUserIDByLoginQuery, login).Scan(&userID)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

@@ -29,8 +29,10 @@ func (r *RatingStorage) GetTopUsersRatingPlayers(ctx context.Context, version ui
 	defer rows.Close()
 
 	var players []models.RatingPlayer
+
 	for rows.Next() {
 		var player models.RatingPlayer
+
 		err = rows.Scan(
 			&player.UserID,
 			&player.Login,

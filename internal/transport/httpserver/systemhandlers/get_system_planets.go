@@ -25,6 +25,7 @@ func GetSystemPlanets(systemService SystemService) func(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, ErrorResponse{
 				Err: "invalid request body",
 			})
+
 			return
 		}
 
@@ -36,6 +37,7 @@ func GetSystemPlanets(systemService SystemService) func(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, ErrorResponse{
 				Err: err.Error(),
 			})
+
 			return
 		}
 

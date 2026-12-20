@@ -17,6 +17,7 @@ func GetUserID(userService UserService) func(c *gin.Context) {
 			c.JSON(http.StatusUnauthorized, ErrorResponse{
 				Err: err.Error(),
 			})
+
 			return
 		}
 

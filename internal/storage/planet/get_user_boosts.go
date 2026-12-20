@@ -25,8 +25,10 @@ func (r *PlanetStorage) GetUserBoosts(ctx context.Context, userID uuid.UUID) ([]
 	defer rows.Close()
 
 	var boosts []models.UserBoost
+
 	for rows.Next() {
 		var boost models.UserBoost
+
 		err = rows.Scan(&boost.ID, &boost.Count)
 		if err != nil {
 			return nil, fmt.Errorf("DB.QueryRow.Scan(): %w", err)

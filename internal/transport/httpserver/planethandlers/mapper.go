@@ -99,8 +99,8 @@ func toResearchesResponse(researches models.UserResearches) ResearchesResponse {
 func toUserResourcesResponse(resources planetservice.GetUserResourcesResponse) UserResourcesResponse {
 	return UserResourcesResponse{
 		UserResources: UserResources{
-			Matter: resources.UserResources.Matter,
-			Doreye: resources.UserResources.Doreye,
+			Matter: resources.Matter,
+			Doreye: resources.Doreye,
 		},
 		Boosts: lo.Map(resources.Boosts, func(b models.UserBoost, _ int) UserBoost {
 			return UserBoost{

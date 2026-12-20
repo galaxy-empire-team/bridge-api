@@ -24,6 +24,7 @@ func (s *Service) ActivateMoon(ctx context.Context, userID uuid.UUID, planetID u
 	if err != nil {
 		return models.MoonInfo{}, fmt.Errorf("CheckPlanetHasMoon(): %w", err)
 	}
+
 	if !hasMoon {
 		return models.MoonInfo{}, models.ErrMoonNotFound
 	}
@@ -62,12 +63,14 @@ func (s *Service) ActivateMoon(ctx context.Context, userID uuid.UUID, planetID u
 		}
 
 		now := time.Now().UTC()
+
 		baseTime := now
 		if currentMoonInfo.ActivateUntill.After(now) {
 			baseTime = currentMoonInfo.ActivateUntill
 		}
 
 		activateUntill := baseTime.Add(duration)
+
 		err = storageTx.SetMoonActivation(ctx, planetID, activateUntill)
 		if err != nil {
 			return fmt.Errorf("SetMoonActivation(): %w", err)

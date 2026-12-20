@@ -16,6 +16,7 @@ func (s *Service) BoostBuildingUpgrade(ctx context.Context, userID uuid.UUID, pl
 	}
 
 	var event models.EventFinishTime
+
 	return event, s.txManager.ExecEventTx(ctx, func(ctx context.Context, planetRepo TxStorages) error {
 		buildingEvent, err := planetRepo.GetBuildingEventForUpdate(ctx, planetID, buildingID)
 		if err != nil {
@@ -28,6 +29,7 @@ func (s *Service) BoostBuildingUpgrade(ctx context.Context, userID uuid.UUID, pl
 		}
 
 		buildingEvent.FinishedAt = buildingEvent.FinishedAt.Add(-boostDuration)
+
 		err = planetRepo.SetBuildingFinishTime(ctx, buildingEvent)
 		if err != nil {
 			return fmt.Errorf("planetStorage.SetBuildingFinishTime(): %w", err)

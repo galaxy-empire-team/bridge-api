@@ -6,6 +6,7 @@ import (
 
 func (s *Service) isCapacityExceeded(fleet []models.FleetUnitCount, cargo models.Resources) bool {
 	var cargoLimit uint64
+
 	for _, fleetUnit := range fleet {
 		fStats, err := s.registry.GetFleetUnitStatsByID(fleetUnit.ID)
 		if err != nil {

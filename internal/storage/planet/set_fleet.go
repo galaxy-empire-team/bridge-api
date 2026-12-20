@@ -25,7 +25,7 @@ func (r *PlanetStorage) SetFleet(ctx context.Context, planetID uuid.UUID, fleet 
 	br := r.DB.SendBatch(ctx, &batch)
 	defer br.Close()
 
-	for i := 0; i < len(fleet); i++ {
+	for range fleet {
 		_, err := br.Exec()
 		if err != nil {
 			return fmt.Errorf("batch.Exec(): %w", err)

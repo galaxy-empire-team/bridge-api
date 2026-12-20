@@ -15,7 +15,6 @@ type ErrorResponse struct {
 // Middleware is used after logging middleware that logs internal errors.
 func HideInternalError(logger *zap.Logger) func(c *gin.Context) {
 	return func(c *gin.Context) {
-
 		c.Next()
 
 		w, ok := c.Writer.(*bodyWriter)
@@ -35,7 +34,7 @@ func HideInternalError(logger *zap.Logger) func(c *gin.Context) {
 			return
 		}
 
-		w.ResponseWriter.WriteHeader(status)
+		w.WriteHeader(status)
 		w.ResponseWriter.Write(w.buf.Bytes())
 	}
 }

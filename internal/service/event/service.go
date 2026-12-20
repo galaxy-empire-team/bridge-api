@@ -25,7 +25,7 @@ type researchStorage interface {
 	GetAllUserResearches(ctx context.Context, userID uuid.UUID) ([]consts.ResearchID, error)
 }
 
-// Separate storage methods that executes inside a transaction
+// Separate storage methods that executes inside a transaction.
 type TxStorages interface {
 	GetResourcesForUpdate(ctx context.Context, planetID uuid.UUID) (models.Resources, error)
 	AddResources(ctx context.Context, planetID uuid.UUID, resources models.Resources) error

@@ -28,9 +28,13 @@ func (r *ResearchStorage) GetUserResearchesProgress(ctx context.Context, userID 
 	defer rows.Close()
 
 	var researches []models.ResearchProgressInfo
+
 	for rows.Next() {
-		var research models.ResearchProgressInfo
-		var startedAt, finishedAt time.Time
+		var (
+			research              models.ResearchProgressInfo
+			startedAt, finishedAt time.Time
+		)
+
 		err = rows.Scan(
 			&research.UserID,
 			&research.ResearchID,

@@ -26,6 +26,7 @@ func (s *Service) removeFleetFromPlanet(ctx context.Context, planetID uuid.UUID,
 	})
 
 	var leftFleetUnits []models.FleetUnitCount
+
 	for _, fleetUnitID := range s.registry.GetFleetUnitIDs() {
 		reqCount, ok := reqFleet[fleetUnitID]
 		if !ok {

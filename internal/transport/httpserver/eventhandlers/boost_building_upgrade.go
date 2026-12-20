@@ -26,6 +26,7 @@ func BoostBuildingUpgrade(eventService EventService) func(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, ErrorResponse{
 				Err: "invalid request body",
 			})
+
 			return
 		}
 

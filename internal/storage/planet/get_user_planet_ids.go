@@ -25,8 +25,10 @@ func (r *PlanetStorage) GetUserPlanetIDs(ctx context.Context, userID uuid.UUID) 
 	defer rows.Close()
 
 	var planetIDs []models.PlanetIDCapitol
+
 	for rows.Next() {
 		var planetID models.PlanetIDCapitol
+
 		err = rows.Scan(
 			&planetID.PlanetID,
 			&planetID.IsCapitol,

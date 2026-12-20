@@ -22,6 +22,7 @@ func (r *PlanetStorage) GetUserResources(ctx context.Context, userID uuid.UUID) 
 		matter *uint64
 		doreye *uint64
 	)
+
 	err := r.DB.QueryRow(ctx, getResourcesQuery, userID).Scan(
 		&matter,
 		&doreye,

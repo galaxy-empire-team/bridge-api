@@ -8,6 +8,7 @@ import (
 
 type bodyWriter struct {
 	gin.ResponseWriter
+
 	buf *bytes.Buffer
 }
 

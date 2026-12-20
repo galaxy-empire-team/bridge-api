@@ -17,6 +17,7 @@ func (r *PlanetStorage) GetColonizedCoordinates(ctx context.Context, system mode
 	`
 
 	var coordinates []consts.PlanetPositionZ
+
 	rows, err := r.DB.Query(ctx, getCoordinatesQuery, system.X, system.Y)
 	if err != nil {
 		return nil, fmt.Errorf("DB.Query(): %w", err)
@@ -25,10 +26,12 @@ func (r *PlanetStorage) GetColonizedCoordinates(ctx context.Context, system mode
 
 	for rows.Next() {
 		var coordinate consts.PlanetPositionZ
+
 		err := rows.Scan(&coordinate)
 		if err != nil {
 			return nil, fmt.Errorf("rows.Scan(): %w", err)
 		}
+
 		coordinates = append(coordinates, coordinate)
 	}
 

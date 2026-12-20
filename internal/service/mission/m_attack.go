@@ -24,6 +24,7 @@ func (s *Service) Attack(ctx context.Context, mission models.MissionStart) (mode
 	if err != nil {
 		return models.UserMission{}, fmt.Errorf("checkAttackAllowed(): %w", err)
 	}
+
 	if !allowed {
 		return models.UserMission{}, fmt.Errorf("attack not allowed: %w", err)
 	}
@@ -32,6 +33,7 @@ func (s *Service) Attack(ctx context.Context, mission models.MissionStart) (mode
 	if err != nil {
 		return models.UserMission{}, fmt.Errorf("planetStorage.CheckPlanetExists(): %w", err)
 	}
+
 	if !planetExists && !s.isPlanetNPC(mission.PlanetTo.Z) {
 		return models.UserMission{}, models.ErrPlanetNotFound
 	}
@@ -84,6 +86,7 @@ func (s *Service) checkAttackAllowed(ctx context.Context, userID uuid.UUID, plan
 		if err != nil {
 			return false, fmt.Errorf("missionStorage.CheckNPCMissionExists(): %w", err)
 		}
+
 		if exists {
 			return false, models.ErrNPCMissionAlreadyExists
 		}

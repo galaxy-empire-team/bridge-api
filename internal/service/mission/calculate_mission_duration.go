@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	// Addition time to prevent fast missions
+	// Addition time to prevent fast missions.
 	missionDurationAddSpy  = 15 * time.Second
 	missionDurationAdd     = 3 * time.Minute
 	missionDurationAddMist = 10 * time.Second

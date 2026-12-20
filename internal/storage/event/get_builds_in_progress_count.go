@@ -15,6 +15,7 @@ func (r *EventStorage) GetBuildsInProgressCount(ctx context.Context, planetID uu
 	`
 
 	var currentBuildsCount uint8
+
 	err := r.DB.QueryRow(ctx, getCurrentBuildsCountQuery, planetID).Scan(
 		&currentBuildsCount,
 	)

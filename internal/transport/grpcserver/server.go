@@ -10,7 +10,7 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	"github.com/galaxy-empire-team/bridge-api/api/gen/go/planet/v1"
+	planetpb "github.com/galaxy-empire-team/bridge-api/api/gen/go/planet/v1"
 	"github.com/galaxy-empire-team/bridge-api/internal/config"
 	"github.com/galaxy-empire-team/bridge-api/internal/service/planet"
 )
@@ -26,6 +26,7 @@ type PlanetService interface {
 
 type Server struct {
 	planetpb.UnimplementedPlanetServiceServer
+
 	planetService PlanetService
 
 	logger *zap.Logger
@@ -52,6 +53,7 @@ func (s *Server) Start(cfg config.GRPCServer) (func(context.Context) error, erro
 
 	go func() {
 		s.logger.Info("---  gRPC server started  ---", zap.String("endpoint", cfg.Endpoint))
+
 		if err := grpcServer.Serve(lis); err != nil {
 			s.logger.Fatal("gRPC server failed", zap.Error(err))
 		}

@@ -21,6 +21,7 @@ func (s *Service) StartResearch(ctx context.Context, userID uuid.UUID, planet uu
 	if err != nil {
 		return models.ResearchProgressInfo{}, fmt.Errorf("researchStorage.CheckResearchInProgress(): %w", err)
 	}
+
 	if researchInProgress {
 		return models.ResearchProgressInfo{}, models.ErrResearchInProgress
 	}
@@ -29,6 +30,7 @@ func (s *Service) StartResearch(ctx context.Context, userID uuid.UUID, planet uu
 	if err != nil {
 		return models.ResearchProgressInfo{}, fmt.Errorf("researchStorage.GetAllUserResearches(): %w", err)
 	}
+
 	if !slices.Contains(userResearches, currentResearchID) {
 		researchStats, err := s.registry.GetResearchStatsByID(currentResearchID)
 		if err != nil {

@@ -22,6 +22,7 @@ func MetricsMiddleware(metrics Metrics) gin.HandlerFunc {
 
 		latency := time.Since(start).Seconds()
 		status := strconv.Itoa(c.Writer.Status())
+
 		metrics.SetLatency(endpoint, method, latency)
 		metrics.IncrementRequests(endpoint, method, status)
 	}

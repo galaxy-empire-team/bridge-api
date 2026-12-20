@@ -2,6 +2,7 @@ package trader
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/google/uuid"
@@ -13,7 +14,7 @@ import (
 func (s *Service) buySpaceship(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, itemStats registry.TraderItemStats) error {
 	spaceshipItem, ok := itemStats.Item.(registry.TraderItemSpaceship)
 	if !ok {
-		return fmt.Errorf("invalid trader item cast to TraderItemSpaceship")
+		return errors.New("invalid trader item cast to TraderItemSpaceship")
 	}
 
 	return s.txManager.ExecTraderTx(ctx, func(ctx context.Context, storages TxStorages) error {

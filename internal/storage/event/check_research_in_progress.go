@@ -17,6 +17,7 @@ func (s *EventStorage) CheckResearchInProgress(ctx context.Context, user_id uuid
 	`
 
 	var exists bool
+
 	err := s.DB.QueryRow(ctx, getResearchProgressCountQuery, user_id).Scan(&exists)
 	if err != nil {
 		return false, fmt.Errorf("DB.QueryRow(): %w", err)

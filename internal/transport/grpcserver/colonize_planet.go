@@ -8,7 +8,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/galaxy-empire-team/bridge-api/api/gen/go/planet/v1"
+	planetpb "github.com/galaxy-empire-team/bridge-api/api/gen/go/planet/v1"
 	"github.com/galaxy-empire-team/bridge-api/internal/models"
 	planetservice "github.com/galaxy-empire-team/bridge-api/internal/service/planet"
 	"github.com/galaxy-empire-team/bridge-api/pkg/consts"

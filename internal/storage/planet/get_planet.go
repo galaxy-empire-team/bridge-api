@@ -32,9 +32,12 @@ func (r *PlanetStorage) GetPlanet(ctx context.Context, planetID uuid.UUID) (mode
 		WHERE p.id = $1;
 	`
 
-	var planet models.Planet
-	var colonizedAt, updatedAt time.Time
-	var moonActiveUntil *time.Time
+	var (
+		planet                 models.Planet
+		colonizedAt, updatedAt time.Time
+		moonActiveUntil        *time.Time
+	)
+
 	err := r.DB.QueryRow(ctx, getPlanetsQuery, planetID).Scan(
 		&planet.ID,
 		&planet.Coordinates.X,
@@ -52,6 +55,7 @@ func (r *PlanetStorage) GetPlanet(ctx context.Context, planetID uuid.UUID) (mode
 	)
 
 	planet.ColonizedAt = colonizedAt.UTC()
+
 	planet.UpdatedAt = updatedAt.UTC()
 	if moonActiveUntil != nil {
 		planet.MoonActiveUntil = moonActiveUntil.UTC()

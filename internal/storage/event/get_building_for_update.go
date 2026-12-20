@@ -24,6 +24,7 @@ func (s *EventStorage) GetBuildingEventForUpdate(ctx context.Context, planetID u
 		`
 
 	var buildingEvent models.EventFinishTime
+
 	err := s.DB.QueryRow(ctx, getBuildingEventForUpdateQuery, planetID, buildingID).Scan(
 		&buildingEvent.EventID,
 		&buildingEvent.StartedAt,

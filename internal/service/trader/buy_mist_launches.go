@@ -2,6 +2,7 @@ package trader
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/google/uuid"
@@ -12,7 +13,7 @@ import (
 func (s *Service) buyMistLaunches(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, itemStats registry.TraderItemStats) error {
 	mistLaunchItem, ok := itemStats.Item.(registry.TraderItemAutoMistLaunch)
 	if !ok {
-		return fmt.Errorf("typecast to registry.TraderItemAutoMistLaunch")
+		return errors.New("typecast to registry.TraderItemAutoMistLaunch")
 	}
 
 	return s.txManager.ExecTraderTx(ctx, func(ctx context.Context, storages TxStorages) error {

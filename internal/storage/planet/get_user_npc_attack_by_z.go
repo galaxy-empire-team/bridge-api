@@ -23,6 +23,7 @@ func (r *PlanetStorage) GetUserNPCAttackByZ(ctx context.Context, userID uuid.UUI
 	npcAttack := &models.NPCAttack{
 		Z: z,
 	}
+
 	err := r.DB.QueryRow(ctx, getUserNPCAttacksQuery, userID, z).Scan(
 		&npcAttack.AttackedAt,
 	)

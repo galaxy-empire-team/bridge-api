@@ -6,6 +6,10 @@ local-run:
 lint:
 	golangci-lint run -v
 
+.PHONY: lint-fix
+lint-fix:
+	golangci-lint run -v --fix
+
 .PHONY: gen-transport
 gen-transport:
 	protoc \

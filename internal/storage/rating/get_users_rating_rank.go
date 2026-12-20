@@ -19,6 +19,7 @@ func (r *RatingStorage) GetUsersRatingRank(ctx context.Context, userID uuid.UUID
 	`
 
 	var rank uint32
+
 	err := r.DB.QueryRow(ctx, getUsersRatingRankQuery, userID, version).Scan(&rank)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

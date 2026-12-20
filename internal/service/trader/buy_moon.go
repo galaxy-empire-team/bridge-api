@@ -2,6 +2,7 @@ package trader
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/google/uuid"
@@ -13,7 +14,7 @@ import (
 func (s *Service) buyMoon(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, itemStats registry.TraderItemStats) error {
 	_, ok := itemStats.Item.(registry.TraderItemMoon)
 	if !ok {
-		return fmt.Errorf("typecast to registry.TraderItemMoon")
+		return errors.New("typecast to registry.TraderItemMoon")
 	}
 
 	return s.txManager.ExecTraderTx(ctx, func(ctx context.Context, storages TxStorages) error {
@@ -21,6 +22,7 @@ func (s *Service) buyMoon(ctx context.Context, userID uuid.UUID, planetID uuid.U
 		if err != nil {
 			return fmt.Errorf("CheckPlanetHasMoon(): %w", err)
 		}
+
 		if hasMoon {
 			return models.ErrMoonAlreadyExists
 		}

@@ -16,7 +16,7 @@ import (
 func (r *UserStorage) CreateUser(ctx context.Context, user models.User) error {
 	cp, ok := r.DB.(*db.ConnPool)
 	if !ok {
-		return fmt.Errorf("DB is not a *db.ConnPool")
+		return errors.New("DB is not a *db.ConnPool")
 	}
 
 	err := cp.ExecTx(ctx, func(ctx context.Context, tx pgx.Tx) error {

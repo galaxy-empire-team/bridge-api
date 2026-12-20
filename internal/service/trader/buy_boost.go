@@ -2,6 +2,7 @@ package trader
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/google/uuid"
@@ -13,7 +14,7 @@ import (
 func (s *Service) buyBoost(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, itemStats registry.TraderItemStats) error {
 	boostItem, ok := itemStats.Item.(registry.TraderItemBoost)
 	if !ok {
-		return fmt.Errorf("typecast to registry.TraderItemBoost")
+		return errors.New("typecast to registry.TraderItemBoost")
 	}
 
 	return s.txManager.ExecTraderTx(ctx, func(ctx context.Context, storages TxStorages) error {

@@ -26,9 +26,13 @@ func (r *PlanetStorage) GetPlanetBuildingsByTypes(ctx context.Context, planetID 
 	defer rows.Close()
 
 	buildingsByType := make(map[consts.BuildingType]consts.BuildingID)
+
 	for rows.Next() {
-		var buildingID consts.BuildingID
-		var buildingType consts.BuildingType
+		var (
+			buildingID   consts.BuildingID
+			buildingType consts.BuildingType
+		)
+
 		err = rows.Scan(&buildingID, &buildingType)
 		if err != nil {
 			return nil, fmt.Errorf("DB.QueryRow.Scan(): %w", err)

@@ -25,8 +25,10 @@ func (r *PlanetStorage) GetUserNPCAttacks(ctx context.Context, userID uuid.UUID)
 	defer rows.Close()
 
 	var npcAttacks []models.NPCAttack
+
 	for rows.Next() {
 		var npcAttack models.NPCAttack
+
 		err = rows.Scan(
 			&npcAttack.Z,
 			&npcAttack.AttackedAt,

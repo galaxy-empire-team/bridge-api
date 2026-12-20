@@ -28,7 +28,7 @@ func (r *PlanetStorage) ColonizePlanet(ctx context.Context, planet models.Planet
 
 	cp, ok := r.DB.(*db.ConnPool)
 	if !ok {
-		return fmt.Errorf("DB is not a *db.ConnPool")
+		return errors.New("DB is not a *db.ConnPool")
 	}
 
 	err := cp.ExecTx(ctx, func(ctx context.Context, tx pgx.Tx) error {

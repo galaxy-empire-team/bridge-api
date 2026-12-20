@@ -17,6 +17,7 @@ func (s *PlanetStorage) CheckPlanetExists(ctx context.Context, coordinates model
 	`
 
 	var exists bool
+
 	err := s.DB.QueryRow(ctx, getBuildingInfoQuery, coordinates.X, coordinates.Y, coordinates.Z).Scan(&exists)
 	if err != nil {
 		return false, fmt.Errorf("DB.QueryRow(): %w", err)

@@ -17,6 +17,7 @@ func (s *Service) validateFleet(fleet []models.FleetUnitCount, cargo models.Reso
 	}
 
 	duplicateFleetUnitIDs := make(map[consts.FleetUnitID]struct{})
+
 	for _, fleetUnit := range fleet {
 		if fleetUnit.Count == 0 {
 			return models.ErrFleetUnitCountCannotBeZero

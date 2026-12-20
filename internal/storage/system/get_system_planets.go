@@ -34,8 +34,10 @@ func (s *MissionStorage) GetSystemPlanets(ctx context.Context, system models.Sys
 		systemPlanets []models.PlanetInfo
 		attackedAt    *time.Time
 	)
+
 	for rows.Next() {
 		var planet models.PlanetInfo
+
 		err := rows.Scan(
 			&planet.ID,
 			&planet.Z,

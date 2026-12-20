@@ -12,6 +12,7 @@ import (
 
 func (s *Service) BoostResearch(ctx context.Context, userID uuid.UUID, researchID consts.ResearchID, boost models.UserBoost) (models.EventFinishTime, error) {
 	var event models.EventFinishTime
+
 	return event, s.txManager.ExecEventTx(ctx, func(ctx context.Context, planetRepo TxStorages) error {
 		researchEvent, err := planetRepo.GetResearchEventForUpdate(ctx, userID, researchID)
 		if err != nil {
@@ -24,6 +25,7 @@ func (s *Service) BoostResearch(ctx context.Context, userID uuid.UUID, researchI
 		}
 
 		researchEvent.FinishedAt = researchEvent.FinishedAt.Add(-boostDuration)
+
 		err = planetRepo.SetResearchFinishTime(ctx, researchEvent)
 		if err != nil {
 			return fmt.Errorf("planetStorage.SetResearchFinishTime(): %w", err)

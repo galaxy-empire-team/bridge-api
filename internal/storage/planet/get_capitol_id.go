@@ -19,6 +19,7 @@ func (r *PlanetStorage) GetCapitolID(ctx context.Context, userID uuid.UUID) (uui
 	`
 
 	var planetID uuid.UUID
+
 	err := r.DB.QueryRow(ctx, getPlanetCapitolQuery, userID).Scan(&planetID)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

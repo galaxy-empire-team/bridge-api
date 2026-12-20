@@ -21,6 +21,7 @@ func (r *PlanetStorage) GetMoonActivationForUpdate(ctx context.Context, planetID
 	`
 
 	var moonInfo models.MoonInfo
+
 	err := r.DB.QueryRow(ctx, getMoonInfoQuery, planetID).Scan(
 		&moonInfo.ActivateUntill,
 	)

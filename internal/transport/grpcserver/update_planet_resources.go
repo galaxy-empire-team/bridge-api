@@ -8,7 +8,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/galaxy-empire-team/bridge-api/api/gen/go/planet/v1"
+	planetpb "github.com/galaxy-empire-team/bridge-api/api/gen/go/planet/v1"
 )
 
 func (s *Server) UpdatePlanetResources(ctx context.Context, req *planetpb.UpdatePlanetResourcesRequest) (*planetpb.UpdatePlanetResourcesResponse, error) {
@@ -23,8 +23,9 @@ func (s *Server) UpdatePlanetResources(ctx context.Context, req *planetpb.Update
 	}
 
 	var updatedTime *time.Time
-	if req.Time != nil {
-		rt := req.Time.AsTime()
+
+	if req.GetTime() != nil {
+		rt := req.GetTime().AsTime()
 		updatedTime = &rt
 	}
 

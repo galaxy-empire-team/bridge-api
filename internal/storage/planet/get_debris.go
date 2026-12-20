@@ -21,6 +21,7 @@ func (r *PlanetStorage) GetDebris(ctx context.Context, coordinates models.Coordi
 	`
 
 	var debris models.Resources
+
 	err := r.DB.QueryRow(ctx, getDebrisQuery, coordinates.X, coordinates.Y, coordinates.Z).Scan(
 		&debris.Metal,
 		&debris.Crystal,

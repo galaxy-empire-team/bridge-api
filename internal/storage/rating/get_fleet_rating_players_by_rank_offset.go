@@ -30,8 +30,10 @@ func (r *RatingStorage) GetFleetRatingPlayersByRankOffset(ctx context.Context, v
 	defer rows.Close()
 
 	var players []models.RatingPlayer
+
 	for rows.Next() {
 		var player models.RatingPlayer
+
 		err = rows.Scan(
 			&player.UserID,
 			&player.Login,
