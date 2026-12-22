@@ -30,8 +30,8 @@ func (s *Service) getUsersRating(ctx context.Context, userID uuid.UUID) (models.
 			}
 
 			return models.Rating{
-				Top:  topPlayers,
-				Near: lastPlayers,
+				Top:  s.recalcUserRating(topPlayers),
+				Near: s.recalcUserRating(lastPlayers),
 			}, nil
 		}
 
@@ -48,8 +48,23 @@ func (s *Service) getUsersRating(ctx context.Context, userID uuid.UUID) (models.
 		return models.Rating{}, fmt.Errorf("GetUsersRatingPlayersByRankOffset(): %w", err)
 	}
 
+	if len(nearPlayers) < int(nearPlayersLimit) {
+		nearPlayers, err = s.ratingStorage.GetLastUsersRatingPlayers(ctx, version, lastPlayersLimit)
+		if err != nil {
+			return models.Rating{}, fmt.Errorf("GetLastUsersRatingPlayers(): %w", err)
+		}
+	}
+
 	return models.Rating{
-		Top:  topPlayers,
-		Near: nearPlayers,
+		Top:  s.recalcUserRating(topPlayers),
+		Near: s.recalcUserRating(nearPlayers),
 	}, nil
+}
+
+func (s *Service) recalcUserRating(rating []models.RatingPlayer) []models.RatingPlayer {
+	for idx := range rating {
+		rating[idx].ScoreResourcesPoints = s.repository.CalculateRatingResourcesScore(rating[idx].SpentResources)
+	}
+
+	return rating
 }

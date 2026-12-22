@@ -19,5 +19,9 @@ func (s *Service) GetCurrent(ctx context.Context, userID uuid.UUID, planetID uui
 		return models.UserOnboarding{}, fmt.Errorf("getOnboardingTasks(): %w", err)
 	}
 
+	if !userOnboarding.CompletedAt.IsZero() {
+		return models.UserOnboarding{}, models.ErrOnboardingStageMaxLevelReached
+	}
+
 	return userOnboarding, nil
 }

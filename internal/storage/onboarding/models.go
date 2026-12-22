@@ -12,4 +12,5 @@ type taskProgress struct {
 	Count        uint64                      `json:"count,omitempty"`
 	CurrentCount uint64                      `json:"current_count,omitempty"`
 	Action       consts.OnboardingTypeAction `json:"action,omitempty"`
+	IsCompleted  bool                        `json:"is_completed,omitempty"`
 }

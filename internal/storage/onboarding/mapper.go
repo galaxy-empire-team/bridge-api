@@ -13,6 +13,7 @@ func toProgress(tasks []models.OnboardingTaskProgress) progress {
 			Count:        task.Count,
 			CurrentCount: task.CurrentCount,
 			Action:       task.Action,
+			IsCompleted:  task.IsCompleted,
 		})
 	}
 
@@ -28,6 +29,7 @@ func fromProgress(p progress) []models.OnboardingTaskProgress {
 			Count:        task.Count,
 			CurrentCount: task.CurrentCount,
 			Action:       task.Action,
+			IsCompleted:  task.IsCompleted,
 		})
 	}
 

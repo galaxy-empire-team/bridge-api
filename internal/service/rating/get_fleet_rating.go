@@ -48,6 +48,13 @@ func (s *Service) getFleetRating(ctx context.Context, userID uuid.UUID) (models.
 		return models.Rating{}, fmt.Errorf("GetFleetRatingPlayersByRankOffset(): %w", err)
 	}
 
+	if len(nearPlayers) < int(nearPlayersLimit) {
+		nearPlayers, err = s.ratingStorage.GetLastFleetRatingPlayers(ctx, version, lastPlayersLimit)
+		if err != nil {
+			return models.Rating{}, fmt.Errorf("GetLastFleetRatingPlayers(): %w", err)
+		}
+	}
+
 	return models.Rating{
 		Top:  topPlayers,
 		Near: nearPlayers,

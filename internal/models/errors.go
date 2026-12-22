@@ -4,10 +4,11 @@ import "errors"
 
 var (
 	// User errors.
-	ErrUserAlreadyExists = errors.New("user already exists")
-	ErrInvalidLogin      = errors.New("invalid login")
-	ErrUserNotFound      = errors.New("user not found")
-	ErrUserNotInRating   = errors.New("user not in rating")
+	ErrUserAlreadyExists  = errors.New("user already exists")
+	ErrInvalidLogin       = errors.New("invalid login")
+	ErrUserNotFound       = errors.New("user not found")
+	ErrUserNotInRating    = errors.New("user not in rating")
+	ErrUserRatingNotFound = errors.New("user rating not found")
 
 	// Onboarding errors.
 	ErrOnboardingNotFound             = errors.New("onboarding not found")

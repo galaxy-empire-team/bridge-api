@@ -33,14 +33,20 @@ type userStorage interface {
 	GetUserCount(ctx context.Context) (uint64, error)
 }
 
+type repository interface {
+	CalculateRatingResourcesScore(spentResources uint64) (scoreResourcesPoints uint64)
+}
+
 type Service struct {
 	ratingStorage ratingStorage
 	userStorage   userStorage
+	repository    repository
 }
 
-func New(ratingStorage ratingStorage, userStorage userStorage) *Service {
+func New(ratingStorage ratingStorage, userStorage userStorage, repository repository) *Service {
 	return &Service{
 		ratingStorage: ratingStorage,
 		userStorage:   userStorage,
+		repository:    repository,
 	}
 }

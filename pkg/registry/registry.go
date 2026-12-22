@@ -203,7 +203,7 @@ func (r *Registry) fillFleetStats(ctx context.Context, pool *pgxpool.Pool) error
 }
 
 type researchBonuses struct {
-	AvaliableColonizePlanetCount uint8   `json:"available_colonize_count"`
+	AvaliableColonizePlanetCount uint8   `json:"availiable_colonize_count"`
 	ProductionSpeedMuliplier     float32 `json:"resource_gain_multiplier"`
 	FleetCostReduce              float32 `json:"fleet_cost_reduce_percent"`
 	FleetConstructTimeReduce     float32 `json:"fleet_construct_time_reduce_percent"`

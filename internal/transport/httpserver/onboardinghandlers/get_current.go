@@ -46,6 +46,10 @@ func handleGetCurrentError(c *gin.Context, err error) {
 		c.JSON(http.StatusBadRequest, ErrorResponse{
 			Err: "planet does not belong to user",
 		})
+	case errors.Is(err, models.ErrOnboardingStageMaxLevelReached):
+		c.JSON(http.StatusNotFound, ErrorResponse{
+			Err: "max level reached",
+		})
 	default:
 		c.JSON(http.StatusInternalServerError, ErrorResponse{
 			Err: err.Error(),

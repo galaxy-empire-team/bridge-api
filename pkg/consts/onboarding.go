@@ -14,6 +14,7 @@ const (
 	OnboardingTaskTypeBuildFleet OnboardingTaskType = "build_fleet"
 	OnboardingTaskTypeTech       OnboardingTaskType = "tech"
 	OnboardingTaskTypeMission    OnboardingTaskType = "mission"
+	OnboardingTaskTypeRating     OnboardingTaskType = "rating"
 
 	OnboardingTypeActionSpy      OnboardingTypeAction = "spy"
 	OnboardingTypeActionAttack   OnboardingTypeAction = "attack"

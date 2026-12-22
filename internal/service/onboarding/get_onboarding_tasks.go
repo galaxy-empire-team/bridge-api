@@ -93,6 +93,21 @@ func (s *Service) setCompletionStatus(ctx context.Context, userID uuid.UUID, pla
 			if currentResearchStats.Level >= researchStats.Level {
 				progress[idx].IsCompleted = true
 			}
+		case consts.OnboardingTaskTypeRating:
+			currentRating, err := s.ratingStorage.GetUserRating(ctx, userID)
+			if err != nil {
+				if !errors.Is(err, models.ErrUserRatingNotFound) {
+					return fmt.Errorf("ratingStorage.GetUserRating(): %w", err)
+				}
+
+				currentRating = 0
+			}
+
+			calculatedRating := s.repository.CalculateRatingResourcesScore(currentRating)
+			progress[idx].CurrentCount = calculatedRating
+			if calculatedRating >= progress[idx].Count {
+				progress[idx].IsCompleted = true
+			}
 		}
 	}
 

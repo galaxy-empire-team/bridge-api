@@ -15,11 +15,16 @@ type onboardingStorage interface {
 	CreateUserOnboarding(ctx context.Context, userOnboarding models.UserOnboarding) error
 }
 
+type ratingStorage interface {
+	GetUserRating(ctx context.Context, userID uuid.UUID) (uint64, error)
+}
+
 type repository interface {
 	CheckPlanetOwner(ctx context.Context, userID uuid.UUID, planetID uuid.UUID) error
 	RecalcResources(ctx context.Context, userID uuid.UUID, planetID uuid.UUID) error
 	GetBuildingByType(ctx context.Context, planetID uuid.UUID, buildingType consts.BuildingType) (registry.BuildingStats, error)
 	GetResearchByType(ctx context.Context, userID uuid.UUID, researchType consts.ResearchType) (registry.ResearchStats, error)
+	CalculateRatingResourcesScore(spentResources uint64) (scoreResourcesPoints uint64)
 }
 
 type registryProvider interface {
@@ -43,14 +48,16 @@ type txManager interface {
 type Service struct {
 	txManager         txManager
 	onboardingStorage onboardingStorage
+	ratingStorage     ratingStorage
 	repository        repository
 	registry          registryProvider
 }
 
-func New(txManager txManager, onboardingStorage onboardingStorage, repository repository, registry registryProvider) *Service {
+func New(txManager txManager, onboardingStorage onboardingStorage, ratingStorage ratingStorage, repository repository, registry registryProvider) *Service {
 	return &Service{
 		txManager:         txManager,
 		onboardingStorage: onboardingStorage,
+		ratingStorage:     ratingStorage,
 		repository:        repository,
 		registry:          registry,
 	}

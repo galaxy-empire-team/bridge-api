@@ -22,8 +22,11 @@ func (r *OnboardingStorage) GetCurrentUserOnboarding(ctx context.Context, userID
 			completed_at,
 			updated_at
 		FROM session_beta.user_onboardings
-		WHERE user_id = $1
-		AND completed_at IS NULL;
+		WHERE user_id = $1 AND onboarding_id = (
+			SELECT MAX(onboarding_id) 
+			FROM session_beta.user_onboardings 
+			WHERE user_id = $1
+		)
 	`
 
 	var (

@@ -80,18 +80,18 @@ func run() error {
 	}
 
 	// initialize repositories
-	resourceRepo := repository.New(txManager, planetStorage, researchStorage, reg)
+	repo := repository.New(txManager, planetStorage, researchStorage, reg)
 
 	// initialize services
 	userService := userservice.New(userStorage)
-	ratingService := ratingservice.New(ratingStorage, userStorage)
-	planetService := planetservice.New(planetStorage, researchStorage, resourceRepo, txManager, reg, app.ComponentLogger("planetService"))
-	eventService := eventservice.New(txManager, eventStorage, planetStorage, researchStorage, resourceRepo, reg)
-	missionService := missionservice.New(txManager, planetStorage, missionStorage, researchStorage, resourceRepo, reg)
+	ratingService := ratingservice.New(ratingStorage, userStorage, repo)
+	planetService := planetservice.New(planetStorage, researchStorage, repo, txManager, reg, app.ComponentLogger("planetService"))
+	eventService := eventservice.New(txManager, eventStorage, planetStorage, researchStorage, repo, reg)
+	missionService := missionservice.New(txManager, planetStorage, missionStorage, researchStorage, repo, reg)
 	systemService := systemservice.New(planetStorage, systemStorage)
-	traderService := traderservice.New(txManager, planetStorage, resourceRepo, reg)
+	traderService := traderservice.New(txManager, planetStorage, repo, reg)
 	systemTimeService := systemtimeservice.New()
-	onboardingService := onboardingservice.New(txManager, onboardingStorage, resourceRepo, reg)
+	onboardingService := onboardingservice.New(txManager, onboardingStorage, ratingStorage, repo, reg)
 
 	gameConfigService, err := gameconfigservice.New(ctx, gameConfigStorage)
 	if err != nil {

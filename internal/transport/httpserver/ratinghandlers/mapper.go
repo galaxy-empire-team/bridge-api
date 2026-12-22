@@ -22,7 +22,7 @@ func toRatingPlayersResponse(players []models.RatingPlayer, isUserRating bool) [
 	for _, player := range players {
 		var score uint64
 		if isUserRating {
-			score = player.SpentResources
+			score = player.ScoreResourcesPoints
 		} else {
 			score = player.FleetPower
 		}

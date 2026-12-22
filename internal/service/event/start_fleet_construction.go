@@ -13,6 +13,10 @@ import (
 
 const (
 	baseFleetConstructionSpeedMultiplier = 1.0
+
+	baseFleetConstructionMinMetalCost   = 1
+	baseFleetConstructionMinCrystalCost = 1
+	baseFleetConstructionMinGasCost     = 1
 )
 
 func (s *Service) StartFleetConstruction(ctx context.Context, userID uuid.UUID, planet uuid.UUID, fleet models.FleetUnitCount) (models.FleetUnitConstructionInfo, error) {
@@ -48,8 +52,13 @@ func (s *Service) StartFleetConstruction(ctx context.Context, userID uuid.UUID, 
 		return models.FleetUnitConstructionInfo{}, fmt.Errorf("calculateSpeedMultiplier(): %w", err)
 	}
 
+	fleetUnitCost, err := s.calculateResourcesCost(ctx, userID, fleet)
+	if err != nil {
+		return models.FleetUnitConstructionInfo{}, fmt.Errorf("calculateResourcesCost(): %w", err)
+	}
+
 	return info, s.txManager.ExecEventTx(ctx, func(ctx context.Context, planetRepo TxStorages) error {
-		fleetConstructEvent, err := s.generateEventForFleetConstruct(ctx, planet, fleet, speedMultiplier, planetRepo)
+		fleetConstructEvent, err := s.generateEventForFleetConstruct(ctx, planet, fleet, speedMultiplier, fleetUnitCost, planetRepo)
 		if err != nil {
 			return fmt.Errorf("generateEventForFleetConstruct(): %w", err)
 		}
@@ -66,7 +75,31 @@ func (s *Service) StartFleetConstruction(ctx context.Context, userID uuid.UUID, 
 	})
 }
 
-func (s *Service) generateEventForFleetConstruct(ctx context.Context, planetID uuid.UUID, fleet models.FleetUnitCount, speedMultiplier float64, planetRepo TxStorages) (models.FleetConstructEvent, error) {
+func (s *Service) calculateResourcesCost(ctx context.Context, userID uuid.UUID, fleet models.FleetUnitCount) (models.Resources, error) {
+	fleetUnitStats, err := s.registry.GetFleetUnitStatsByID(fleet.ID)
+	if err != nil {
+		return models.Resources{}, fmt.Errorf("registry.GetFleetUnitStatsByID(): %w", err)
+	}
+
+	logisticsTechnologyStats, err := s.repository.GetResearchByType(ctx, userID, consts.ResearchTypeLogisticsTechnology)
+	if err != nil {
+		return models.Resources{}, fmt.Errorf("repository.GetResearchByType(): %w", err)
+	}
+
+	metalCost := float32(fleetUnitStats.MetalCost) / logisticsTechnologyStats.Bonuses.FleetCostReduce
+	crystalCost := float32(fleetUnitStats.CrystalCost) / logisticsTechnologyStats.Bonuses.FleetCostReduce
+	gasCost := float32(fleetUnitStats.GasCost) / logisticsTechnologyStats.Bonuses.FleetCostReduce
+
+	resourcesCost := models.Resources{
+		Metal:   max(uint64(metalCost), baseFleetConstructionMinMetalCost),
+		Crystal: max(uint64(crystalCost), baseFleetConstructionMinCrystalCost),
+		Gas:     max(uint64(gasCost), baseFleetConstructionMinGasCost),
+	}
+
+	return resourcesCost, nil
+}
+
+func (s *Service) generateEventForFleetConstruct(ctx context.Context, planetID uuid.UUID, fleet models.FleetUnitCount, speedMultiplier float64, fleetUnitCost models.Resources, planetRepo TxStorages) (models.FleetConstructEvent, error) {
 	fleetUnitStats, err := s.registry.GetFleetUnitStatsByID(fleet.ID)
 	if err != nil {
 		return models.FleetConstructEvent{}, fmt.Errorf("registry.GetFleetUnitStatsByID(): %w", err)
@@ -79,9 +112,9 @@ func (s *Service) generateEventForFleetConstruct(ctx context.Context, planetID u
 	}
 
 	resourcesCost := models.Resources{
-		Metal:   fleetUnitStats.MetalCost * fleet.Count,
-		Crystal: fleetUnitStats.CrystalCost * fleet.Count,
-		Gas:     fleetUnitStats.GasCost * fleet.Count,
+		Metal:   fleetUnitCost.Metal * fleet.Count,
+		Crystal: fleetUnitCost.Crystal * fleet.Count,
+		Gas:     fleetUnitCost.Gas * fleet.Count,
 	}
 
 	if resources.Metal < resourcesCost.Metal ||
