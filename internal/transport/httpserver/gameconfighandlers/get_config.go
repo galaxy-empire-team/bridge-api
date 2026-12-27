@@ -6,7 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func GetBuildingStats(gameConfigService GameConfigService) func(c *gin.Context) {
+func GetConfig(gameConfigService GameConfigService) func(c *gin.Context) {
 	return func(c *gin.Context) {
 		var versionRequest VersionRequest
 		if err := c.ShouldBindJSON(&versionRequest); err != nil {

@@ -28,6 +28,7 @@ func (hs *HttpServer) RegisterRoutes(
 	// ----- User Routes -----
 	hs.apiRouter.POST("/user/create", userhandlers.CreateUser(userService))
 	hs.apiRouter.GET("/user/getID", userhandlers.GetUserID(userService))
+	hs.apiRouter.POST("/user/delete", userhandlers.DeleteUser(userService))
 
 	// ----- Rating Routes -----
 	hs.apiRouter.GET("/rating", ratinghandlers.GetRating(ratingService))
@@ -70,7 +71,7 @@ func (hs *HttpServer) RegisterRoutes(
 	hs.apiRouter.GET("/system/planets", systemhandlers.GetSystemPlanets(systemService))
 
 	// ----- Static Routes -----
-	hs.apiRouter.GET("/gameconfig/get", gameconfighandlers.GetBuildingStats(gameConfigService))
+	hs.apiRouter.GET("/gameconfig/get", gameconfighandlers.GetConfig(gameConfigService))
 
 	// ----- Trader Routes -----
 	hs.apiRouter.POST("/trader/buy", traderhandlers.BuyItem(traderService))

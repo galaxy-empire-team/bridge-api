@@ -11,6 +11,7 @@ import (
 type userStorage interface {
 	CreateUser(ctx context.Context, user models.User) error
 	GetUserIDByLogin(ctx context.Context, login string) (uuid.UUID, error)
+	DeleteUser(ctx context.Context, userID uuid.UUID, deletedLogin string) error
 }
 
 type Service struct {
