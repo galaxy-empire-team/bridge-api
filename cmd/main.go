@@ -15,6 +15,7 @@ import (
 	onboardingservice "github.com/galaxy-empire-team/bridge-api/internal/service/onboarding"
 	planetservice "github.com/galaxy-empire-team/bridge-api/internal/service/planet"
 	ratingservice "github.com/galaxy-empire-team/bridge-api/internal/service/rating"
+	statsservice "github.com/galaxy-empire-team/bridge-api/internal/service/stats"
 	systemservice "github.com/galaxy-empire-team/bridge-api/internal/service/system"
 	systemtimeservice "github.com/galaxy-empire-team/bridge-api/internal/service/systemtime"
 	traderservice "github.com/galaxy-empire-team/bridge-api/internal/service/trader"
@@ -92,6 +93,7 @@ func run() error {
 	traderService := traderservice.New(txManager, planetStorage, repo, reg)
 	systemTimeService := systemtimeservice.New()
 	onboardingService := onboardingservice.New(txManager, onboardingStorage, ratingStorage, repo, reg)
+	statsService := statsservice.New()
 
 	gameConfigService, err := gameconfigservice.New(ctx, gameConfigStorage)
 	if err != nil {
@@ -115,6 +117,7 @@ func run() error {
 		traderService,
 		systemTimeService,
 		onboardingService,
+		statsService,
 	)
 
 	shutdownFunc, err := httpServer.Start(ctx, cfg.HTTPServer)

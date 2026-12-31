@@ -46,6 +46,10 @@ func handleGetPlanetError(c *gin.Context, err error) {
 		c.JSON(http.StatusNotFound, ErrorResponse{
 			Err: "planet not found",
 		})
+	case errors.Is(err, models.ErrPlanetDoesNotBelongToUser):
+		c.JSON(http.StatusForbidden, ErrorResponse{
+			Err: "planet does not belong to user",
+		})
 	default:
 		c.JSON(http.StatusInternalServerError, ErrorResponse{
 			Err: err.Error(),

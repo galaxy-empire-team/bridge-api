@@ -7,6 +7,7 @@ import (
 	"github.com/galaxy-empire-team/bridge-api/internal/transport/httpserver/onboardinghandlers"
 	"github.com/galaxy-empire-team/bridge-api/internal/transport/httpserver/planethandlers"
 	"github.com/galaxy-empire-team/bridge-api/internal/transport/httpserver/ratinghandlers"
+	"github.com/galaxy-empire-team/bridge-api/internal/transport/httpserver/statshandlers"
 	"github.com/galaxy-empire-team/bridge-api/internal/transport/httpserver/systemhandlers"
 	"github.com/galaxy-empire-team/bridge-api/internal/transport/httpserver/systemtimehandlers"
 	"github.com/galaxy-empire-team/bridge-api/internal/transport/httpserver/traderhandlers"
@@ -24,6 +25,7 @@ func (hs *HttpServer) RegisterRoutes(
 	traderService traderhandlers.TraderService,
 	systemTimeService systemtimehandlers.SystemTimeService,
 	onboardingService onboardinghandlers.OnboardingService,
+	statsService statshandlers.StatsService,
 ) {
 	// ----- User Routes -----
 	hs.apiRouter.POST("/user/create", userhandlers.CreateUser(userService))
@@ -82,4 +84,7 @@ func (hs *HttpServer) RegisterRoutes(
 	// ----- Onboarding Routes -----
 	hs.apiRouter.GET("/onboarding/current", onboardinghandlers.GetCurrent(onboardingService))
 	hs.apiRouter.POST("/onboarding/upgrade", onboardinghandlers.Upgrade(onboardingService))
+
+	// ----- Stats Routes -----
+	hs.apiRouter.GET("/stats/ready", statshandlers.Ready(statsService))
 }
