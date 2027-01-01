@@ -11,7 +11,11 @@ import (
 	"github.com/galaxy-empire-team/bridge-api/pkg/registry"
 )
 
-func (s *Service) buyMoon(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, itemStats registry.TraderItemStats) error {
+func (s *Service) buyMoon(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, itemStats registry.TraderItemStats, count uint8) error {
+	if count != 1 {
+		return models.ErrOnlyOneMoonCanBeBought
+	}
+
 	_, ok := itemStats.Item.(registry.TraderItemMoon)
 	if !ok {
 		return errors.New("typecast to registry.TraderItemMoon")

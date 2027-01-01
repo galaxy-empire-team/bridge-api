@@ -45,6 +45,7 @@ var (
 	ErrNotEnoughDoreye                 = errors.New("not enough doreye")
 	ErrUnknownTraderItemType           = errors.New("unknown trader item type")
 	ErrTraderItemNotImplemented        = errors.New("trader item type not implemented")
+	ErrOnlyOneMoonCanBeBought          = errors.New("only one moon can be bought")
 
 	// Mission errors.
 	ErrColonizePlanetAlreadyExists        = errors.New("planet already exists at the target coordinates")
@@ -56,7 +57,7 @@ var (
 	ErrTransportCargoExceedsFleetCapacity = errors.New("transport cargo exceeds fleet capacity")
 	ErrFleetCannotBeEmpty                 = errors.New("fleet cannot be empty for attack mission")
 	ErrInvalidShipTypeForRecycleMission   = errors.New("invalid ship type for recycle mission")
-	ErrColonizationNotAvailable           = errors.New("colonization not available")
+	ErrColonizationMaxPlanetsReached      = errors.New("colonization max planets reached")
 	ErrInvalidShipTypeForColonization     = errors.New("invalid ship type for colonization")
 	ErrDuplicateFleetUnitID               = errors.New("duplicate fleet unit ID")
 	ErrFleetUnitCountCannotBeZero         = errors.New("fleet unit count cannot be zero")

@@ -10,7 +10,7 @@ import (
 	"github.com/galaxy-empire-team/bridge-api/pkg/consts"
 )
 
-func (s *Service) Buy(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, itemID consts.TraderItemID) error {
+func (s *Service) Buy(ctx context.Context, userID uuid.UUID, planetID uuid.UUID, itemID consts.TraderItemID, count uint8) error {
 	if err := s.repository.CheckPlanetOwner(ctx, userID, planetID); err != nil {
 		return fmt.Errorf("CheckPlanetOwner(): %w", err)
 	}
@@ -29,22 +29,22 @@ func (s *Service) Buy(ctx context.Context, userID uuid.UUID, planetID uuid.UUID,
 
 	switch itemStats.ItemType {
 	case consts.TraderItemTypeBoost:
-		err = s.buyBoost(ctx, userID, planetID, itemStats)
+		err = s.buyBoost(ctx, userID, planetID, itemStats, count)
 		if err != nil {
 			return fmt.Errorf("buyBoost(): %w", err)
 		}
 	case consts.TraderItemTypeMoon:
-		err = s.buyMoon(ctx, userID, planetID, itemStats)
+		err = s.buyMoon(ctx, userID, planetID, itemStats, count)
 		if err != nil {
 			return fmt.Errorf("buyMoon(): %w", err)
 		}
 	case consts.TraderItemTypeSpaceship:
-		err = s.buySpaceship(ctx, userID, planetID, itemStats)
+		err = s.buySpaceship(ctx, userID, planetID, itemStats, count)
 		if err != nil {
 			return fmt.Errorf("buySpaceship(): %w", err)
 		}
 	case consts.TraderItemTypeAutoMistLaunch:
-		err = s.buyMistLaunches(ctx, userID, planetID, itemStats)
+		err = s.buyMistLaunches(ctx, userID, planetID, itemStats, count)
 		if err != nil {
 			return fmt.Errorf("buyMistLaunches(): %w", err)
 		}

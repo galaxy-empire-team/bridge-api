@@ -31,7 +31,7 @@ func BuyItem(traderService TraderService) func(c *gin.Context) {
 			return
 		}
 
-		err = traderService.Buy(c.Request.Context(), userID, req.PlanetID, req.ItemID)
+		err = traderService.Buy(c.Request.Context(), userID, req.PlanetID, req.ItemID, req.Count)
 		if err != nil {
 			handleBuyItemError(c, err)
 			return
@@ -56,6 +56,10 @@ func handleBuyItemError(c *gin.Context, err error) {
 	case errors.Is(err, models.ErrMoonAlreadyExists):
 		c.JSON(http.StatusBadRequest, ErrorResponse{
 			Err: "moon already exists",
+		})
+	case errors.Is(err, models.ErrOnlyOneMoonCanBeBought):
+		c.JSON(http.StatusBadRequest, ErrorResponse{
+			Err: "only one moon can be bought",
 		})
 	case errors.Is(err, registry.ErrNotFound):
 		c.JSON(http.StatusBadRequest, ErrorResponse{

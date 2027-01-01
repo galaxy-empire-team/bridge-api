@@ -13,6 +13,7 @@ type ErrorResponse struct {
 type BuyItemRequest struct {
 	PlanetID uuid.UUID           `json:"planetID"`
 	ItemID   consts.TraderItemID `json:"itemID"`
+	Count    uint8               `json:"count"`
 }
 
 type BuyItemResponse struct {

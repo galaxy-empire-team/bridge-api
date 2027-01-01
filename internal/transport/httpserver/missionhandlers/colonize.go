@@ -64,6 +64,10 @@ func handleColonizeError(c *gin.Context, err error) {
 		c.JSON(http.StatusForbidden, ErrorResponse{
 			Err: "fleet cannot be empty",
 		})
+	case errors.Is(err, models.ErrColonizationMaxPlanetsReached):
+		c.JSON(http.StatusForbidden, ErrorResponse{
+			Err: "colonization max planets reached",
+		})
 	default:
 		c.JSON(http.StatusInternalServerError, ErrorResponse{
 			Err: err.Error(),

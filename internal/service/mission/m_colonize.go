@@ -82,7 +82,7 @@ func (s *Service) checkColonizationAvailability(ctx context.Context, userID uuid
 	}
 
 	if planetCount >= colonizeResearchStats.Bonuses.AvaliableColonizePlanetCount {
-		return models.ErrColonizationNotAvailable
+		return models.ErrColonizationMaxPlanetsReached
 	}
 
 	return nil
