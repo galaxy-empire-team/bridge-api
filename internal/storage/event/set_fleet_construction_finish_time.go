@@ -11,7 +11,7 @@ func (s *EventStorage) SetFleetConstructionFinishTime(ctx context.Context, fleet
 	const setFleetConstructionFinishTimeQuery = `
 		UPDATE session_beta.event_fleet_constructions
 		SET finished_at = $1
-		WHERE id = $2;
+		WHERE id = $2 AND NOT is_finished;
 	`
 
 	_, err := s.DB.Exec(ctx, setFleetConstructionFinishTimeQuery, fleetConstructionEvent.FinishedAt, fleetConstructionEvent.EventID)

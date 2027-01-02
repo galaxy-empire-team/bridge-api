@@ -12,8 +12,12 @@ import (
 
 func (s *EventStorage) DeleteBuildingEvent(ctx context.Context, planetID uuid.UUID, buildingID consts.BuildingID) error {
 	const deleteBuildingEventQuery = `
-			DELETE FROM session_beta.event_buildings
-			WHERE planet_id = $1 AND building_id = $2;
+			UPDATE session_beta.event_buildings
+			SET is_cancelled = true,
+				is_finished = true
+			WHERE planet_id = $1
+				AND building_id = $2
+				AND NOT is_finished;
 		`
 
 	cmd, err := s.DB.Exec(ctx, deleteBuildingEventQuery, planetID, buildingID)

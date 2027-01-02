@@ -17,7 +17,8 @@ func (r *PlanetStorage) GetCurrentBuilds(ctx context.Context, planetID uuid.UUID
 			started_at,
 			finished_at
 		FROM session_beta.event_buildings
-		WHERE planet_id = $1;
+		WHERE planet_id = $1
+			AND NOT is_finished;
 	`
 
 	rows, err := r.DB.Query(ctx, getCurrentBuildsQuery, planetID)

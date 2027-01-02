@@ -15,6 +15,8 @@ type FleetConstructEvent struct {
 	ResourcesCost Resources
 	StartedAt     time.Time
 	FinishedAt    time.Time
+	IsCanceled    bool
+	IsFinished    bool
 }
 
 type Fleet struct {

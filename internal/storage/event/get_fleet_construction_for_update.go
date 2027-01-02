@@ -19,6 +19,7 @@ func (s *EventStorage) GetFleetConstructionEventForUpdate(ctx context.Context, p
 				finished_at
 			FROM session_beta.event_fleet_constructions
 			WHERE planet_id = $1
+				AND NOT is_finished
 			FOR UPDATE;
 		`
 

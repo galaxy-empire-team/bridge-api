@@ -54,6 +54,11 @@ func (s *Service) StartBuildingUpgrade(ctx context.Context, userID uuid.UUID, pl
 		}
 	}
 
+	speedMultiplier, err := s.getFactorySpeedMultiplier(ctx, planetBuildingIDs)
+	if err != nil {
+		return models.FinishTime{}, fmt.Errorf("getFactorySpeedMultiplier(): %w", err)
+	}
+
 	err = s.repository.RecalcResources(ctx, userID, planetID)
 	if err != nil {
 		return models.FinishTime{}, fmt.Errorf("recalcResources(): %w", err)
@@ -62,7 +67,7 @@ func (s *Service) StartBuildingUpgrade(ctx context.Context, userID uuid.UUID, pl
 	finishTime := models.FinishTime{}
 
 	return finishTime, s.txManager.ExecEventTx(ctx, func(ctx context.Context, planetRepo TxStorages) error {
-		buildEvent, err := s.generateEventForExistingBuilding(ctx, planetID, buildingID, planetRepo)
+		buildEvent, err := s.generateEventForExistingBuilding(ctx, planetID, buildingID, speedMultiplier, planetRepo)
 		if err != nil {
 			return fmt.Errorf("generateEventForExistingBuilding(): %w", err)
 		}
@@ -79,7 +84,7 @@ func (s *Service) StartBuildingUpgrade(ctx context.Context, userID uuid.UUID, pl
 	})
 }
 
-func (s *Service) generateEventForExistingBuilding(ctx context.Context, planetID uuid.UUID, buildingID consts.BuildingID, planetRepo TxStorages) (models.BuildEvent, error) {
+func (s *Service) generateEventForExistingBuilding(ctx context.Context, planetID uuid.UUID, buildingID consts.BuildingID, speedMultiplier float64, planetRepo TxStorages) (models.BuildEvent, error) {
 	nextLvlBuildingID, err := s.registry.GetBuildingNextLvlID(buildingID)
 	if err != nil {
 		return models.BuildEvent{}, fmt.Errorf("registry.GetBuildingNextLvlID(): %w", err)
@@ -114,12 +119,39 @@ func (s *Service) generateEventForExistingBuilding(ctx context.Context, planetID
 	}
 
 	startedAt := time.Now().UTC()
+	secondsToUpgrade := float64(nextLvlStats.UpgradeTimeS) / speedMultiplier
+	finishedAt := startedAt.Add(time.Duration(secondsToUpgrade) * time.Second).UTC()
 	buildEvent := models.BuildEvent{
 		PlanetID:   planetID,
 		BuildingID: buildingID,
 		StartedAt:  startedAt,
-		FinishedAt: startedAt.Add(time.Duration(nextLvlStats.UpgradeTimeS) * time.Second).UTC(),
+		FinishedAt: finishedAt,
 	}
 
 	return buildEvent, nil
+}
+
+func (s *Service) getFactorySpeedMultiplier(ctx context.Context, buildingIDs []consts.BuildingID) (float64, error) {
+	for _, buildingID := range buildingIDs {
+		buildingStats, err := s.registry.GetBuildingStatsByID(buildingID)
+		if err != nil {
+			return 0, fmt.Errorf("registry.GetBuildingStatsByID(): %w", err)
+		}
+
+		if buildingStats.Type == consts.BuildingTypeRobotFactory {
+			return float64(buildingStats.Bonuses.BuildSpeed), nil
+		}
+	}
+
+	zeroLevelFactoryID, err := s.registry.GetBuildingZeroLvlIDByType(consts.BuildingTypeRobotFactory)
+	if err != nil {
+		return 0, fmt.Errorf("registry.GetBuildingZeroLvlIDByType(): %w", err)
+	}
+
+	zeroLevelFactoryStats, err := s.registry.GetBuildingStatsByID(zeroLevelFactoryID)
+	if err != nil {
+		return 0, fmt.Errorf("registry.GetBuildingStatsByID(): %w", err)
+	}
+
+	return float64(zeroLevelFactoryStats.Bonuses.BuildSpeed), nil
 }

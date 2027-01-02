@@ -20,6 +20,7 @@ func (s *EventStorage) GetBuildingEventForUpdate(ctx context.Context, planetID u
 				finished_at
 			FROM session_beta.event_buildings
 			WHERE planet_id = $1 AND building_id = $2
+				AND NOT is_finished
 			FOR UPDATE;
 		`
 

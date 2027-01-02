@@ -63,8 +63,13 @@ func (s *Service) StartResearch(ctx context.Context, userID uuid.UUID, planet uu
 		ResearchID: currentResearchID,
 	}
 
+	speedMultiplier, err := s.getLaboratorySpeedMultiplier(ctx, planet)
+	if err != nil {
+		return models.ResearchProgressInfo{}, fmt.Errorf("getLaboratorySpeedMultiplier(): %w", err)
+	}
+
 	return researchProgress, s.txManager.ExecEventTx(ctx, func(ctx context.Context, planetRepo TxStorages) error {
-		researchEvent, err := s.generateEventForResearch(ctx, userID, planet, currentResearchID, planetRepo)
+		researchEvent, err := s.generateEventForResearch(ctx, userID, planet, currentResearchID, speedMultiplier, planetRepo)
 		if err != nil {
 			return fmt.Errorf("generateEventForResearch(): %w", err)
 		}
@@ -81,7 +86,7 @@ func (s *Service) StartResearch(ctx context.Context, userID uuid.UUID, planet uu
 	})
 }
 
-func (s *Service) generateEventForResearch(ctx context.Context, user_id uuid.UUID, planetID uuid.UUID, currentResearchID consts.ResearchID, planetRepo TxStorages) (models.ResearchEvent, error) {
+func (s *Service) generateEventForResearch(ctx context.Context, user_id uuid.UUID, planetID uuid.UUID, currentResearchID consts.ResearchID, speedMultiplier float64, planetRepo TxStorages) (models.ResearchEvent, error) {
 	nextLvlResearchID, err := s.registry.GetResearchNextLvlID(currentResearchID)
 	if err != nil {
 		return models.ResearchEvent{}, fmt.Errorf("registry.GetResearchNextLvlID(): %w", err)
@@ -117,12 +122,23 @@ func (s *Service) generateEventForResearch(ctx context.Context, user_id uuid.UUI
 	}
 
 	startedAt := time.Now().UTC()
+	secondsToUpgrade := float64(nextLvlResearchStats.ResearchTimeS) / speedMultiplier
+	finishedAt := startedAt.Add(time.Duration(secondsToUpgrade) * time.Second).UTC()
 	researchEvent := models.ResearchEvent{
 		UserID:     user_id,
 		ResearchID: currentResearchID,
 		StartedAt:  startedAt,
-		FinishedAt: startedAt.Add(time.Duration(nextLvlResearchStats.ResearchTimeS) * time.Second).UTC(),
+		FinishedAt: finishedAt,
 	}
 
 	return researchEvent, nil
+}
+
+func (s *Service) getLaboratorySpeedMultiplier(ctx context.Context, planetID uuid.UUID) (float64, error) {
+	laboratoryStats, err := s.repository.GetBuildingByType(ctx, planetID, consts.BuildingTypeResearchLab)
+	if err != nil {
+		return 0, fmt.Errorf("repository.GetBuildingByType(): %w", err)
+	}
+
+	return float64(laboratoryStats.Bonuses.ResearchSpeed), nil
 }

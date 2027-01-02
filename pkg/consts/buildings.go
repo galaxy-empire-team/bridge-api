@@ -15,7 +15,7 @@ const (
 	BuildingTypeGasMine       BuildingType = "gas_mine"
 	BuildingTypeSpaceport     BuildingType = "space_port"
 	BuildingTypeResearchLab   BuildingType = "laboratory"
-	BuildingTypeDefenseCenter BuildingType = "robot_factory"
+	BuildingTypeRobotFactory  BuildingType = "robot_factory"
 )
 
 func GetMineTypes() []BuildingType {
@@ -30,7 +30,7 @@ func GetBuildingTypes() []BuildingType {
 	buildings := []BuildingType{
 		BuildingTypeSpaceport,
 		BuildingTypeResearchLab,
-		BuildingTypeDefenseCenter,
+		BuildingTypeRobotFactory,
 	}
 
 	buildings = append(buildings, GetMineTypes()...)

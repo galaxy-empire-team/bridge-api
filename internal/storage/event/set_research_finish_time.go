@@ -11,7 +11,7 @@ func (s *EventStorage) SetResearchFinishTime(ctx context.Context, researchEvent 
 	const setResearchFinishTimeQuery = `
 		UPDATE session_beta.event_researches
 		SET finished_at = $1
-		WHERE id = $2;
+		WHERE id = $2 AND NOT is_finished;
 	`
 
 	_, err := s.DB.Exec(ctx, setResearchFinishTimeQuery, researchEvent.FinishedAt, researchEvent.EventID)

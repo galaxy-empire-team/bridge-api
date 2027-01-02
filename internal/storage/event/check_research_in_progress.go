@@ -12,7 +12,7 @@ func (s *EventStorage) CheckResearchInProgress(ctx context.Context, user_id uuid
 		SELECT EXISTS (
 			SELECT 1
 			FROM session_beta.event_researches p
-			WHERE user_id = $1
+			WHERE user_id = $1 AND NOT is_finished
 		);
 	`
 

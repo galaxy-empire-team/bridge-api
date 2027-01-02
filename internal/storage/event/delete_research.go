@@ -12,8 +12,12 @@ import (
 
 func (s *EventStorage) DeleteResearchEvent(ctx context.Context, userID uuid.UUID, researchID consts.ResearchID) error {
 	const deleteResearchEventQuery = `
-			DELETE FROM session_beta.event_researches
-			WHERE user_id = $1 AND research_id = $2;
+			UPDATE session_beta.event_researches
+			SET is_cancelled = true,
+				is_finished = true
+			WHERE user_id = $1
+				AND research_id = $2
+				AND NOT is_finished;
 		`
 
 	cmd, err := s.DB.Exec(ctx, deleteResearchEventQuery, userID, researchID)

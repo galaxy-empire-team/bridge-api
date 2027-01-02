@@ -71,6 +71,10 @@ func handleStartFleetConstructionError(c *gin.Context, err error) {
 		c.JSON(http.StatusConflict, ErrorResponse{
 			Err: "event is already scheduled",
 		})
+	case errors.Is(err, models.ErrFleetConstructionInProgress):
+		c.JSON(http.StatusConflict, ErrorResponse{
+			Err: "fleet construction already in progress",
+		})
 	default:
 		c.JSON(http.StatusInternalServerError, ErrorResponse{
 			Err: err.Error(),

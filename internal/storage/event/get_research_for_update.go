@@ -20,6 +20,7 @@ func (s *EventStorage) GetResearchEventForUpdate(ctx context.Context, userID uui
 				finished_at
 			FROM session_beta.event_researches
 			WHERE user_id = $1 AND research_id = $2
+				AND NOT is_finished
 			FOR UPDATE;
 		`
 

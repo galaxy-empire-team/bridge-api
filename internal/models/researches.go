@@ -13,6 +13,8 @@ type ResearchEvent struct {
 	ResearchID consts.ResearchID
 	StartedAt  time.Time
 	FinishedAt time.Time
+	IsCanceled bool
+	IsFinished bool
 }
 
 type UserResearches struct {

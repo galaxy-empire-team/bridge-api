@@ -12,7 +12,7 @@ func (s *EventStorage) CheckFleetConstruction(ctx context.Context, planetID uuid
 		SELECT EXISTS (
 			SELECT 1
 			FROM session_beta.event_fleet_constructions p
-			WHERE planet_id = $1
+			WHERE planet_id = $1 AND NOT is_finished
 		);
 	`
 

@@ -64,6 +64,7 @@ type registryProvider interface {
 	GetFleetUnitStatsByID(fleetUnitID consts.FleetUnitID) (registry.FleetUnitStats, error)
 	GetResearchStatsByID(researchID consts.ResearchID) (registry.ResearchStats, error)
 	GetBoostStatsByID(boostID consts.BoostID) (registry.BoostStats, error)
+	GetBuildingZeroLvlIDByType(buildingType consts.BuildingType) (consts.BuildingID, error)
 }
 
 type Service struct {

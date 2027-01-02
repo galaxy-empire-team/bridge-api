@@ -13,13 +13,24 @@ func (s *EventStorage) CreateBuildingEvent(ctx context.Context, buildEvent model
 			planet_id,
 			building_id, 
 			started_at,
-			finished_at
-		) VALUES (
+			finished_at,
+			is_cancelled,
+			is_finished
+		)
+		SELECT
 			$1,    -- planet_id
 			$2,    -- building_id
 			$3,    -- started_at
-			$4	   -- finished_at
-		) ON CONFLICT (planet_id, building_id) DO NOTHING;
+			$4,    -- finished_at
+			$5,    -- is_cancelled
+			$6     -- is_finished
+		WHERE NOT EXISTS (
+			SELECT 1
+			FROM session_beta.event_buildings
+			WHERE planet_id = $1
+				AND building_id = $2
+				AND NOT is_finished
+		);
 		`
 
 	cmd, err := s.DB.Exec(ctx, setBuildLvlQuery,
@@ -27,6 +38,8 @@ func (s *EventStorage) CreateBuildingEvent(ctx context.Context, buildEvent model
 		buildEvent.BuildingID,
 		buildEvent.StartedAt,
 		buildEvent.FinishedAt,
+		buildEvent.IsCanceled,
+		buildEvent.IsFinished,
 	)
 	if err != nil {
 		return fmt.Errorf("DB.Exec(): %w", err)

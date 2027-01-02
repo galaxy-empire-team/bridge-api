@@ -18,7 +18,8 @@ func (r *ResearchStorage) GetUserResearchesProgress(ctx context.Context, userID 
 			started_at,
 			finished_at
 		FROM session_beta.event_researches
-		WHERE user_id = $1;
+		WHERE user_id = $1
+			AND NOT is_finished;
 	`
 
 	rows, err := r.DB.Query(ctx, getAllUserResearchesQuery, userID)

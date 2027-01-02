@@ -11,7 +11,8 @@ func (r *EventStorage) GetBuildsInProgressCount(ctx context.Context, planetID uu
 	const getCurrentBuildsCountQuery = `
 		SELECT count(id)
 		FROM session_beta.event_buildings
-		WHERE planet_id = $1;
+		WHERE planet_id = $1
+			AND NOT is_finished;
 	`
 
 	var currentBuildsCount uint8

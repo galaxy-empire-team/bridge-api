@@ -13,6 +13,8 @@ type BuildEvent struct {
 	BuildingID consts.BuildingID
 	StartedAt  time.Time
 	FinishedAt time.Time
+	IsCanceled bool
+	IsFinished bool
 }
 
 type BuildingStats struct {
